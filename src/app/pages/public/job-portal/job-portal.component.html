@@ -1,0 +1,159 @@
+<div class="min-h-screen bg-gray-50 font-sans">
+  <app-hero-section bgText="ORGANISASI MAHASISWA">
+    <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a href="/" class="hover:text-white transition-colors">Beranda</a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-white">Kemahasiswaan</span>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <a href="/ukm-page" class="text-[#FF7F11]">Ormawa</a>
+          </div>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 hero-title class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Inter tracking-tighter">
+      Organisasi <span class="text-[#FF7F11]">Mahasiswa</span>
+    </h1>
+
+    <p hero-description class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light">
+      Temukan peluang karir dan magang terbaru yang telah kami kurasi dari Instagram resmi kampus.
+    </p>
+  </app-hero-section>
+
+  <section class="relative z-20 -mt-12 px-4 md:px-8 mb-16">
+    <div class="container mx-auto max-w-7xl">
+      <div class="bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1 relative">
+            <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              (input)="applyFilter()"
+              placeholder="Cari Lowongan Pekerjaan (Posisi, Perusahaan...)"
+              class="w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#FF7F11]/50 focus:border-[#FF7F11] transition-all outline-none"
+            />
+          </div>
+
+          <div class="relative md:w-64">
+            <i class="fa-solid fa-briefcase absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <select
+              [(ngModel)]="selectedCategory"
+              (change)="applyFilter()"
+              class="w-full pl-11 pr-8 py-3.5 border border-gray-200 rounded-xl bg-[#0F2C56] text-white focus:ring-2 focus:ring-[#FF7F11]/50 transition-all outline-none appearance-none cursor-pointer"
+            >
+              <option value="All">Semua Tipe Pekerjaan</option>
+              <option value="Full Time">Full Time</option>
+              <option value="Internship">Internship</option>
+              <option value="Part Time">Part Time</option>
+            </select>
+            <i
+              class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none text-xs"
+            ></i>
+          </div>
+        </div>
+
+        <div class="mt-4 px-1">
+          <p class="text-sm text-gray-500 font-medium">
+            Menampilkan <span class="text-[#FF7F11]">{{ filteredJobs.length }}</span> Lowongan Pekerjaan Tersedia
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 md:px-8 py-12 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div
+        *ngFor="let job of filteredJobs"
+        class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col h-full cursor-pointer"
+        (click)="openDetail(job)"
+      >
+        <div class="relative aspect-square overflow-hidden bg-gray-100">
+          <img
+            [src]="job.image"
+            [alt]="job.title"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div class="absolute top-4 right-4">
+            <span
+              [class]="getBadgeColor(job.type)"
+              class="text-xs font-bold px-3 py-1 rounded-full shadow-sm uppercase tracking-wide"
+            >
+              {{ job.type }}
+            </span>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="text-lg font-bold text-[#051D47] line-clamp-1 mb-1">{{ job.title }}</h3>
+          <p class="text-gray-500 text-sm font-medium"><i class="fa-solid fa-building mr-1"></i> {{ job.company }}</p>
+          <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+            <span class="text-xs text-gray-400">{{ job.postedDate }}</span>
+            <span class="text-[#FF7F11] text-sm font-semibold">Lihat Detail</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="filteredJobs.length === 0"
+      class="text-center py-20 bg-white rounded-3xl border border-dashed border-gray-200"
+    >
+      <i class="fa-solid fa-search text-4xl text-gray-300 mb-4"></i>
+      <h3 class="text-xl font-bold text-gray-800">Lowongan tidak ditemukan</h3>
+      <button
+        (click)="searchTerm = ''; selectedCategory = 'All'; applyFilter()"
+        class="mt-4 text-[#FF7F11] font-medium hover:underline"
+      >
+        Reset Filter
+      </button>
+    </div>
+  </section>
+
+  <div *ngIf="selectedJob" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" (click)="closeDetail()"></div>
+    <div
+      class="relative bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col md:flex-row shadow-2xl"
+    >
+      <button
+        (click)="closeDetail()"
+        class="absolute top-4 right-4 z-10 w-8 h-8 bg-black/50 text-white rounded-full flex items-center justify-center"
+      >
+        <i class="fa-solid fa-times"></i>
+      </button>
+      <div class="w-full md:w-1/2 bg-gray-100">
+        <img [src]="selectedJob.image" class="w-full h-full object-contain" />
+      </div>
+      <div class="w-full md:w-1/2 p-8 flex flex-col bg-white">
+        <span
+          [class]="getBadgeColor(selectedJob.type)"
+          class="w-fit text-xs font-bold px-3 py-1 rounded-full uppercase mb-4"
+        >
+          {{ selectedJob.type }}
+        </span>
+        <h2 class="text-2xl font-bold text-[#051D47] mb-1">{{ selectedJob.title }}</h2>
+        <p class="text-lg text-gray-600 mb-6">{{ selectedJob.company }}</p>
+        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 mb-6">
+          <p class="text-sm text-[#051D47]/80">Kunjungi Instagram kami untuk informasi selengkapnya.</p>
+        </div>
+        <a
+          [href]="selectedJob.instagramUrl"
+          target="_blank"
+          class="block w-full text-center bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-3 rounded-xl shadow-lg"
+        >
+          Buka di Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

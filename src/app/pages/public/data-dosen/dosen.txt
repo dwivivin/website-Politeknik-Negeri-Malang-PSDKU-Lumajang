@@ -1,0 +1,55 @@
+<div class="px-4 md:px-8 -mt-24 relative z-30 mb-16">
+      <div class="max-w-5xl mx-auto">
+        <div
+          class="bg-white rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] p-2 md:p-3 flex flex-col md:flex-row gap-2 border border-white/20 backdrop-blur-xl">
+          <div
+            class="flex-[2] relative group bg-gray-50/50 hover:bg-gray-50 rounded-xl transition-colors border border-transparent focus-within:border-gray-200 focus-within:bg-white">
+            <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+              <i
+                class="fa-solid fa-magnifying-glass text-gray-400 text-lg group-focus-within:text-[#FF7F11] transition-colors"></i>
+            </div>
+            <div class="absolute top-2.5 left-14 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Kata
+              Kunci</div>
+            <input type="text" [(ngModel)]="searchKeyword"
+              class="w-full pl-14 pr-4 pt-6 pb-2 bg-transparent border-none text-[#051D47] focus:ring-0 placeholder-gray-300 font-bold text-base h-full"
+              placeholder="Nama, NIP, atau Keahlian..." />
+          </div>
+          <div class="hidden md:block w-px bg-gray-200 my-2"></div>
+          <div
+            class="flex-1 relative group bg-gray-50/50 hover:bg-gray-50 rounded-xl transition-colors border border-transparent focus-within:border-gray-200 focus-within:bg-white">
+            <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+              <i
+                class="fa-solid fa-graduation-cap text-gray-400 text-lg group-focus-within:text-[#FF7F11] transition-colors"></i>
+            </div>
+            <div class="absolute top-2.5 left-14 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Program
+              Studi</div>
+            <select [(ngModel)]="selectedProdi"
+              class="w-full pl-14 pr-10 pt-6 pb-2 bg-transparent border-none text-[#051D47] focus:ring-0 cursor-pointer font-bold text-base h-full appearance-none">
+              <option value="">Semua Prodi</option>
+              <option value="Teknologi Informasi">Teknologi Informasi</option>
+              <option value="Teknik Sipil">Teknik Sipil</option>
+              <option value="Akuntansi">Akuntansi</option>
+              <option value="Teknologi Rekayasa Otomotif">Teknologi Rekayasa Otomotif</option>
+            </select>
+            <div class="absolute inset-y-0 right-0 pr-5 flex items-center pointer-events-none">
+              <i class="fa-solid fa-chevron-down text-xs text-gray-400"></i>
+            </div>
+          </div>
+          <button
+            class="bg-[#051D47] hover:bg-[#FF7F11] text-white px-8 py-4 md:py-0 rounded-xl font-bold transition-all duration-300 shadow-lg hover:shadow-orange-500/20 active:scale-95 flex items-center justify-center gap-3 md:flex-col md:gap-0 md:justify-center min-w-[100px]">
+            <i class="fa-solid fa-arrow-right text-lg mb-0.5"></i>
+            <span class="text-[10px] uppercase tracking-widest hidden md:block">Cari</span>
+            <span class="md:hidden">Cari Dosen</span>
+          </button>
+        </div>
+        <div class="mt-6 flex items-center justify-between px-2">
+          <p class="text-sm text-gray-400 font-medium">
+            Menampilkan <span class="font-bold text-[#051D47] text-lg">{{ filteredList.length }}</span> Profil Dosen
+          </p>
+          <button *ngIf="searchKeyword || selectedProdi" (click)="searchKeyword=''; selectedProdi=''"
+            class="text-xs font-bold text-red-500 hover:text-red-700 underline decoration-red-200 transition-colors">
+            Reset Filter
+          </button>
+        </div>
+      </div>
+    </div>

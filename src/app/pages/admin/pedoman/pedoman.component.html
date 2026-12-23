@@ -1,0 +1,135 @@
+<div class="p-6 lg:p-8 space-y-6">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+      <h2 class="text-2xl font-['Biryani'] font-bold text-[#051D47]">Data Pedoman Akademik</h2>
+      <p class="text-slate-500 mt-1">Kelola dokumen pedoman akademik untuk setiap program studi.</p>
+    </div>
+
+    <div class="flex gap-3">
+      <button
+        type="button"
+        class="px-4 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-xl text-sm font-bold hover:bg-slate-50 transition-all flex items-center gap-2"
+        title="Refresh"
+      >
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+      <button
+        type="button"
+        class="px-5 py-2.5 bg-[#FF7F11] hover:bg-[#e57310] text-white rounded-xl text-sm font-bold transition-all shadow-lg shadow-orange-500/20 flex items-center gap-2"
+        (click)="openAddModal()"
+      >
+        <i class="fa-solid fa-plus"></i> Tambah Pedoman
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden">
+    <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row gap-4 bg-slate-50/50">
+      <div class="relative group flex-1">
+        <i
+          class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs group-focus-within:text-[#FF7F11]"
+        ></i>
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          placeholder="Cari prodi / tahun akademik"
+          class="pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm w-full focus:outline-none focus:ring-2 focus:ring-[#FF7F11]/20 transition-all placeholder-slate-400"
+        />
+      </div>
+      <div class="lg:w-64">
+        <select
+          [(ngModel)]="selectedProdi"
+          class="w-full px-4 py-2.5 bg-white border border-slate-200 text-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF7F11]/20"
+        >
+          <option value="">Semua Prodi</option>
+          <option value="Teknologi Informasi">Teknologi Informasi</option>
+          <option value="Teknik Sipil">Teknik Sipil</option>
+          <option value="Akuntansi">Akuntansi</option>
+          <option value="Teknologi Rekayasa Otomotif">Teknologi Rekayasa Otomotif</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase font-bold tracking-wider">
+          <tr>
+            <th class="px-6 py-4">No</th>
+            <th class="px-6 py-4">Program Studi</th>
+            <th class="px-6 py-4">Jenjang</th>
+            <th class="px-6 py-4">Tahun</th>
+            <th class="px-6 py-4">File</th>
+            <th class="px-6 py-4">Kondisi</th>
+            <th class="px-6 py-4 text-center">Status</th>
+            <th class="px-6 py-4 text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-sm">
+          @if (data.length === 0) {
+            <tr>
+              <td colspan="8" class="py-16 text-center">
+                <div class="flex flex-col items-center text-slate-400">
+                  <i class="fa-regular fa-folder-open text-3xl mb-3"></i>
+                  <p class="font-semibold text-slate-600">Data Tidak Ditemukan</p>
+                  <p class="text-sm">Coba ubah kata kunci pencarian Anda.</p>
+                </div>
+              </td>
+            </tr>
+          } @else {
+            @for (row of data; track $index) {
+              <tr class="hover:bg-slate-50/60 transition-colors">
+                <td class="px-6 py-4 font-semibold text-slate-700">
+                  {{ $index + 1 }}
+                </td>
+                <td class="px-6 py-4">{{ row.prodi }}</td>
+                <td class="px-6 py-4">{{ row.jenjang }}</td>
+                <td class="px-6 py-4">{{ row.tahun }}</td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center gap-2 text-slate-600">
+                    <i class="fa-solid fa-file-lines text-slate-400"></i>
+                    {{ row.file }}
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <span class="text-xs font-semibold text-slate-700">
+                    {{ row.kondisi }}
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-center">
+                  <span class="px-3 py-1 rounded-full text-xs font-semibold" [ngClass]="getBadgeClass(row.status)">
+                    {{ row.status }}
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-all"
+                      title="Edit"
+                    >
+                      <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-all"
+                      title="Hapus"
+                    >
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="p-4 border-t border-slate-100 bg-slate-50 text-xs text-slate-500 flex items-center justify-between">
+      <span>Menampilkan {{ data.length }} data</span>
+      <span class="text-slate-400">Terakhir diperbarui: {{ data.length ? data[0].updated : '-' }}</span>
+    </div>
+  </div>
+</div>
+
+<app-form-pedoman [open]="showModal" [form]="form" (close)="closeModal()"></app-form-pedoman>

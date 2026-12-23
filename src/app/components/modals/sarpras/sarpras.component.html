@@ -1,0 +1,151 @@
+@if (open) {
+  <div class="fixed inset-0 z-[9999] bg-blue-950/50" (click)="closeModal()" data-lenis-prevent>
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-['Biryani'] font-bold text-white flex items-center gap-3">
+              <i class="fa-solid fa-building text-[#FFB703]"></i>
+              {{ mode === 'create' ? 'Tambah Sarpras' : mode === 'update' ? 'Edit Sarpras' : 'Tinjau Sarpras' }}
+              @if (mode !== 'create' && initialData?.status) {
+                <app-status [status]="initialData.status"></app-status>
+              }
+            </h2>
+            <p class="text-blue-200 text-sm mt-1">
+              @if (mode != 'tinjau') {
+                Lengkapi formulir di bawah ini untuk data sarana dan prasarana.
+              }
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition-all"
+          >
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <form (ngSubmit)="submit()" class="space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Judul *</label>
+                <input
+                  [disabled]="readOnly"
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                  [(ngModel)]="form.judul"
+                  name="judul"
+                  maxlength="100"
+                  placeholder="Contoh: Laboratorium Komputer"
+                  required
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Kategori *</label>
+                <select
+                  [disabled]="readOnly"
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none appearance-none cursor-pointer"
+                  [(ngModel)]="form.kategori"
+                  name="kategori"
+                  required
+                >
+                  <option value="" disabled>Pilih Kategori</option>
+                  <option value="akademik">Fasilitas Akademik</option>
+                  <option value="non-akademik">Fasilitas Non-Akademik</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Status</label>
+                <select
+                  [disabled]="readOnly"
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none appearance-none cursor-pointer"
+                  [(ngModel)]="form.statusFasilitas"
+                  name="statusFasilitas"
+                >
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Lokasi</label>
+                <input
+                  [disabled]="readOnly"
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                  [(ngModel)]="form.lokasi"
+                  name="lokasi"
+                  maxlength="150"
+                  placeholder="Contoh: Gedung A Lantai 2"
+                />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Deskripsi *</label>
+                <textarea
+                  [disabled]="readOnly"
+                  rows="4"
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                  [(ngModel)]="form.deskripsi"
+                  name="deskripsi"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                  Fasilitas yang Tersedia
+                </label>
+                <textarea
+                  [disabled]="readOnly"
+                  rows="4"
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                  [(ngModel)]="form.fasilitas"
+                  name="fasilitas"
+                  placeholder="Tulis satu fasilitas per baris"
+                ></textarea>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                  Foto Sarpras {{ mode === 'create' ? '*' : '' }}
+                </label>
+                <div
+                  class="flex items-center gap-3 bg-blue-50/50 px-4 py-3 rounded-xl border border-blue-100 overflow-hidden"
+                >
+                  @if (form.file && !selectedFile) {
+                    <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden border border-blue-200">
+                      <img [src]="getFileUrl(form.file)" class="w-full h-full object-cover" alt="Foto saat ini" />
+                    </div>
+                  }
+                  <input [disabled]="readOnly" type="file" accept="image/*" (change)="onFileSelected($event)" class="text-sm" />
+                  <span class="text-xs text-slate-400">{{ selectedFileName || 'No file selected.' }}</span>
+                </div>
+              </div>
+            </div>
+
+            @if (!readOnly) {
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  (click)="closeModal()"
+                  class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 font-bold hover:bg-gray-50 transition-all text-sm"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  class="px-8 py-3 bg-[#051D47] hover:bg-[#0A2656] text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-900/20 transition-all"
+                >
+                  {{ mode === 'create' ? 'Simpan Data' : 'Submit Perubahan' }}
+                </button>
+              </div>
+            }
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+}

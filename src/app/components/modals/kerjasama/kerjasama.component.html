@@ -1,0 +1,242 @@
+@if (open) {
+  <div class="fixed inset-0 z-[9999] bg-blue-950/50" (click)="closeModal()">
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-['Biryani'] font-bold text-white flex items-center gap-3">
+              <i class="fa-solid fa-handshake text-[#FF7F11]"></i>
+              @if (status === 'Pending') {
+                Edit Kerjasama
+              } @else {
+                Preview Kerjasama
+              }
+            </h2>
+            <p class="text-blue-200 text-sm mt-1">
+              @if (status === 'Pending') {
+                Perbarui data kerjasama sebelum disetujui.
+              } @else {
+                Data kerjasama yang telah disetujui.
+              }
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition-all"
+          >
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          @if (status === 'Pending') {
+            <form (ngSubmit)="submitForm()" class="space-y-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Kode Kerjasama *</label
+                  >
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.kode"
+                    name="kode"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Nama Mitra *</label
+                  >
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.mitra"
+                    name="mitra"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Jenis Kerjasama *</label
+                  >
+                  <select
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.jenis"
+                    name="jenis"
+                  >
+                    <option value="" disabled>Pilih Jenis</option>
+                    @for (jenis of jenisList; track $index) {
+                      <option [value]="jenis">{{ jenis }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Kontak PIC *</label
+                  >
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.kontak"
+                    name="kontak"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Email PIC *</label>
+                  <input
+                    type="email"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.email"
+                    name="email"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Nomor Telepon *</label
+                  >
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.telepon"
+                    name="telepon"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Periode Mulai *</label
+                  >
+                  <input
+                    type="date"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.periodeMulai"
+                    name="periodeMulai"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Periode Selesai *</label
+                  >
+                  <input
+                    type="date"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.periodeSelesai"
+                    name="periodeSelesai"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Upload Logo Mitra</label
+                  >
+                  <div class="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+                    <input type="file" (change)="onLogoSelected($event)" class="w-full text-sm" />
+                    <span class="text-xs text-slate-400">
+                      {{ selectedLogoName || 'No file selected.' }}
+                    </span>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Upload Dokumen</label
+                  >
+                  <div class="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+                    <input type="file" (change)="onDokumenSelected($event)" class="w-full text-sm" />
+                    <span class="text-xs text-slate-400">
+                      {{ selectedDokumenName || 'No file selected.' }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Status</label>
+                <select
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                  [(ngModel)]="form.status"
+                  name="status"
+                >
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+                </select>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  (click)="closeModal()"
+                  class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 font-bold hover:bg-gray-50 transition-all text-sm"
+                >
+                  Tutup
+                </button>
+                <button
+                  type="submit"
+                  class="px-8 py-3 bg-[#051D47] hover:bg-[#0A2656] text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-900/20 transition-all"
+                >
+                  Simpan Perubahan
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="space-y-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="form-label">Kode Kerjasama</label>
+                  <input class="form-input" [value]="form.kode" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Nama Mitra</label>
+                  <input class="form-input" [value]="form.mitra" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Jenis Kerjasama</label>
+                  <input class="form-input" [value]="form.jenis" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Kontak PIC</label>
+                  <input class="form-input" [value]="form.kontak" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Email PIC</label>
+                  <input class="form-input" [value]="form.email" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Nomor Telepon</label>
+                  <input class="form-input" [value]="form.telepon" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Periode Mulai</label>
+                  <input class="form-input" [value]="form.periodeMulai" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Periode Selesai</label>
+                  <input class="form-input" [value]="form.periodeSelesai" readonly />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="form-label">Status</label>
+                  <input class="form-input" [value]="form.status" readonly />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="form-label">Logo Mitra</label>
+                  <input class="form-input" [value]="selectedLogoName || form.logoName || '-'" readonly />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="form-label">Dokumen</label>
+                  <input class="form-input" [value]="selectedDokumenName || form.dokumenName || '-'" readonly />
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex justify-end">
+                <button type="button" (click)="closeModal()" class="btn-secondary">Tutup</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

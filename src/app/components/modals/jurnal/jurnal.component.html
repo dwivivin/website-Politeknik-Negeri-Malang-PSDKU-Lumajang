@@ -1,0 +1,115 @@
+@if (open) {
+  <div class="fixed inset-0 z-[9999] bg-blue-950/50" (click)="closeModal()" data-lenis-prevent>
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-['Biryani'] font-bold text-white flex items-center gap-3">
+              <i class="fa-solid fa-book-journal-whills text-[#FFB703]"></i>
+              {{ mode === 'create' ? 'Tambah Jurnal' : 'Edit Jurnal' }}
+            </h2>
+            <p class="text-blue-200 text-sm mt-1">Lengkapi formulir di bawah ini untuk mengelola data jurnal.</p>
+          </div>
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition-all"
+          >
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <form (ngSubmit)="submit()" class="space-y-8">
+            <div class="grid grid-cols-1 gap-6">
+              <!-- Judul -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                  >Judul Jurnal *</label
+                >
+                <input
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none transition-all"
+                  [(ngModel)]="form.judul"
+                  name="judul"
+                  (input)="onJudulChange()"
+                  placeholder="Masukkan judul jurnal"
+                  required
+                />
+              </div>
+
+              <!-- Slug -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Slug URL</label>
+                <input
+                  class="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-xl text-gray-500 outline-none cursor-not-allowed"
+                  [(ngModel)]="form.slug"
+                  name="slug"
+                  readonly
+                />
+                <p class="text-[10px] text-slate-400 mt-1 italic">*Slug tergenerate otomatis dari judul</p>
+              </div>
+
+              <!-- Link -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Link Jurnal *</label>
+                <div class="relative">
+                  <i class="fa-solid fa-link absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                  <input
+                    class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none transition-all"
+                    [(ngModel)]="form.link"
+                    name="link"
+                    placeholder="https://example.com/jurnal-file"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Thumbnail / Upload Gambar -->
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                  >Thumbnail Jurnal</label
+                >
+                <div
+                  class="flex items-center gap-3 bg-blue-50/50 px-4 py-3 rounded-xl border border-blue-100 overflow-hidden"
+                >
+                  @if (form.gambar && !selectedFile) {
+                    <div class="w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden border border-blue-200">
+                      <img [src]="getFileUrl(form.gambar)" class="w-full h-full object-cover" alt="Current thumbnail" />
+                    </div>
+                  }
+                  <input
+                    type="file"
+                    (change)="onFileSelected($event)"
+                    class="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+                    accept="image/*"
+                  />
+                  <span class="text-xs text-slate-400 truncate max-w-[150px]">{{
+                    selectedFileName || 'Belum ada file dipilih'
+                  }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+              <button
+                type="button"
+                (click)="closeModal()"
+                class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 font-bold hover:bg-gray-50 transition-all text-sm"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                class="px-8 py-3 bg-[#051D47] hover:bg-[#0A2656] text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-900/20 transition-all disabled:bg-gray-400 disabled:cursor-not-allowed"
+              >
+                <i class="fa-solid fa-save mr-2"></i>
+                {{ mode === 'create' ? 'Simpan Jurnal' : 'Simpan Perubahan' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,585 @@
+<nav
+  class="sticky top-0 z-50 w-full bg-[#051D47] text-white shadow-lg border-b border-white/10 font-Biryani transition-all duration-300"
+>
+  <div
+    class="w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
+  >
+    <div class="flex items-center justify-between h-24">
+      <a
+        routerLink="/"
+        class="flex items-center gap-3 h-full select-none outline-none focus-visible:ring-2 focus-visible:ring-[#FF7F11] rounded-lg px-2 font-inter group"
+      >
+        <img
+          src="assets/logo.png"
+          alt="Logo Polinema"
+          class="h-10 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+        />
+        <div class="flex flex-col justify-center h-full pt-1 gap-1 md:gap-0">
+          <h1 class="text-sm md:text-lg font-Inter font-bold leading-none tracking-tighter text-[#EBF3F4]">
+            Politeknik Negeri Malang
+          </h1>
+          <p
+            class="text-[21px] text-lg text-[#FF7F11] font-Inter font-bold leading-none md:-mt-1 tracking-widest uppercase"
+          >
+            PSDKU Lumajang
+          </p>
+        </div>
+      </a>
+
+      <ul class="hidden lg:flex items-center space-x-6 text-sm font-semibold">
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="text-[#FF7F11]"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="relative py-2 hover:text-[#FF7F11] transition-colors duration-200 group flex items-center gap-1 cursor-pointer text-[#EBF3F4]"
+          >
+            Beranda
+            <span
+              class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FF7F11] transition-all duration-300 group-hover:w-full"
+            ></span>
+          </a>
+        </li>
+
+        <li
+          class="relative group/dropdown h-full flex items-center cursor-pointer text-[#EBF3F4] outline-none"
+          tabindex="0"
+          [class.text-[#FF7F11]]="rlaTentang.isActive || rlaVisi.isActive || rlaSarana.isActive || rlaStruktur.isActive"
+        >
+          <div class="flex items-center gap-1 py-2 hover:text-[#FF7F11] transition-colors">
+            Profil Kampus
+            <i
+              class="fa-solid fa-chevron-down text-[10px] pt-0.5 opacity-60 transition-transform duration-300 group-hover/dropdown:-rotate-180 group-focus-within/dropdown:-rotate-180"
+            ></i>
+          </div>
+          <div
+            class="absolute top-full left-0 pt-4 w-64 invisible opacity-0 transform translate-y-2 z-50 transition-all duration-200 group-hover/dropdown:visible group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-focus-within/dropdown:visible group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:translate-y-0"
+          >
+            <div
+              class="bg-white text-[#0F2C56] rounded-lg shadow-xl border-t-4 border-[#FF7F11] overflow-hidden ring-1 ring-black/5 py-2 font-inter isolate transform-gpu"
+            >
+              <a
+                routerLink="/tentang-kami"
+                #rlaTentang="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Tentang Kami</a
+              >
+              <a
+                routerLink="/visi-misi"
+                #rlaVisi="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Visi Misi</a
+              >
+              <a
+                routerLink="/sarana-prasarana"
+                #rlaSarana="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Sarana & Prasarana</a
+              >
+              <a
+                routerLink="/struktur-organisasi"
+                #rlaStruktur="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all"
+                >Struktur Organisasi</a
+              >
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative group/dropdown h-full flex items-center cursor-pointer text-[#EBF3F4] outline-none"
+          tabindex="0"
+          [class.text-[#FF7F11]]="
+            rlaProdi.isActive ||
+            rlaKurikulum.isActive ||
+            rlaJadwal.isActive ||
+            rlaKalender.isActive ||
+            rlaDosen.isActive ||
+            rlaJurnal.isActive
+          "
+        >
+          <div class="flex items-center gap-1 py-2 hover:text-[#FF7F11] transition-colors">
+            Akademik
+            <i
+              class="fa-solid fa-chevron-down text-[10px] pt-0.5 opacity-60 transition-transform duration-300 group-hover/dropdown:-rotate-180 group-focus-within/dropdown:-rotate-180"
+            ></i>
+          </div>
+          <div
+            class="absolute top-full left-0 pt-4 w-64 invisible opacity-0 transform translate-y-2 z-50 transition-all duration-200 group-hover/dropdown:visible group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-focus-within/dropdown:visible group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:translate-y-0"
+          >
+            <div
+              class="bg-white text-[#0F2C56] rounded-lg shadow-xl border-t-4 border-[#FF7F11] overflow-hidden ring-1 ring-black/5 py-2 font-inter isolate transform-gpu"
+            >
+              <a
+                routerLink="/prodi-page"
+                #rlaProdi="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Program Studi</a
+              >
+              <a
+                routerLink="/kurikulum"
+                #rlaKurikulum="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Kurikulum</a
+              >
+              <a
+                routerLink="/jadwal-page"
+                #rlaJadwal="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Jadwal Kuliah</a
+              >
+              <a
+                routerLink="/kalender"
+                #rlaKalender="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Kalender Akademik</a
+              >
+              <a
+                routerLink="/data-dosen"
+                #rlaDosen="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Direktori Dosen</a
+              >
+              <a
+                routerLink="/jurnal"
+                #rlaJurnal="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Jurnal Akademik</a
+              >
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative group/dropdown h-full flex items-center cursor-pointer text-[#EBF3F4] outline-none"
+          tabindex="0"
+          [class.text-[#FF7F11]]="rlaMhs.isActive || rlaAlumni.isActive || rlaUkm.isActive || rlaJob.isActive"
+        >
+          <div class="flex items-center gap-1 py-2 hover:text-[#FF7F11] transition-colors">
+            Kemahasiswaan
+            <i
+              class="fa-solid fa-chevron-down text-[10px] pt-0.5 opacity-60 transition-transform duration-300 group-hover/dropdown:-rotate-180 group-focus-within/dropdown:-rotate-180"
+            ></i>
+          </div>
+          <div
+            class="absolute top-full left-0 pt-4 w-64 invisible opacity-0 transform translate-y-2 z-50 transition-all duration-200 group-hover/dropdown:visible group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-focus-within/dropdown:visible group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:translate-y-0"
+          >
+            <div
+              class="bg-white text-[#0F2C56] rounded-lg shadow-xl border-t-4 border-[#FF7F11] overflow-hidden ring-1 ring-black/5 py-2 font-inter isolate transform-gpu"
+            >
+              <a
+                routerLink="/mahasiswa"
+                #rlaMhs="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Mahasiswa Aktif</a
+              >
+              <a
+                routerLink="/alumni"
+                #rlaAlumni="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Alumni</a
+              >
+              <a
+                routerLink="/ukm-page"
+                #rlaUkm="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Organisasi & UKM</a
+              >
+              <a
+                routerLink="/job-portal"
+                #rlaJob="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Job Portal</a
+              >
+            </div>
+          </div>
+        </li>
+
+        <li
+          class="relative group/dropdown h-full flex items-center cursor-pointer text-[#EBF3F4] outline-none"
+          tabindex="0"
+          [class.text-[#FF7F11]]="rlaBerita.isActive || rlaPmb.isActive"
+        >
+          <div class="flex items-center gap-1 py-2 hover:text-[#FF7F11] transition-colors">
+            Informasi
+            <i
+              class="fa-solid fa-chevron-down text-[10px] pt-0.5 opacity-60 transition-transform duration-300 group-hover/dropdown:-rotate-180 group-focus-within/dropdown:-rotate-180"
+            ></i>
+          </div>
+          <div
+            class="absolute top-full right-0 lg:left-0 pt-4 w-64 invisible opacity-0 transform translate-y-2 z-50 transition-all duration-200 group-hover/dropdown:visible group-hover/dropdown:opacity-100 group-hover/dropdown:translate-y-0 group-focus-within/dropdown:visible group-focus-within/dropdown:opacity-100 group-focus-within/dropdown:translate-y-0"
+          >
+            <div
+              class="bg-white text-[#0F2C56] rounded-lg shadow-xl border-t-4 border-[#FF7F11] overflow-hidden ring-1 ring-black/5 py-2 font-inter isolate transform-gpu"
+            >
+              <a
+                routerLink="/berita"
+                #rlaBerita="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >Pengumuman & Berita</a
+              >
+              <a
+                routerLink="/pmb"
+                #rlaPmb="routerLinkActive"
+                routerLinkActive="bg-orange-50 text-[#FF7F11] border-l-[#FF7F11] font-bold"
+                (click)="closeDropdown()"
+                class="block px-5 py-3 text-sm text-gray-600 border-l-4 border-transparent hover:bg-orange-50 hover:text-[#FF7F11] hover:pl-6 transition-all border-b border-gray-50"
+                >PMB</a
+              >
+            </div>
+          </div>
+        </li>
+
+        <li class="ml-4">
+          <a
+            href="#hubungi"
+            (click)="scrollToFooter($event)"
+            class="px-6 py-2.5 text-xs font-bold uppercase tracking-wide border border-white/30 rounded-full hover:bg-[#FF7F11] hover:border-[#FF7F11] hover:shadow-[0_0_15px_rgba(255,127,17,0.5)] hover:-translate-y-0.5 transition-all duration-300"
+          >
+            Kontak
+          </a>
+        </li>
+      </ul>
+
+      <button
+        (click)="isMenuOpen = true"
+        class="lg:hidden text-white p-2 -mr-2 focus:outline-none active:text-[#FF7F11] transition-colors z-50"
+      >
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div *ngIf="tickerItems.length" class="update-ticker-bar" role="region" aria-label="Informasi Update">
+  <div class="update-ticker-inner">
+    <div class="update-ticker-badge">
+      <i class="fa-solid fa-bullhorn text-xs"></i>
+      <span>Info Terkini</span>
+    </div>
+
+    <div class="update-ticker-viewport">
+      <div class="update-ticker-track" [style.animation-duration.s]="tickerDuration">
+        <div class="update-ticker-group">
+          <ng-container *ngFor="let item of tickerItems">
+            <ng-container *ngTemplateOutlet="tickerItem; context: { $implicit: item }"></ng-container>
+          </ng-container>
+        </div>
+
+        <div class="update-ticker-group" aria-hidden="true">
+          <ng-container *ngFor="let item of tickerItems">
+            <ng-container *ngTemplateOutlet="tickerItem; context: { $implicit: item }"></ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #tickerItem let-item>
+  <a *ngIf="item.link && isExternal(item.link)" [href]="item.link" target="_blank" rel="noopener" class="update-ticker-item">
+    <span class="update-ticker-dot"></span>
+    <span>{{ item.teks }}</span>
+  </a>
+  <a *ngIf="item.link && !isExternal(item.link)" [routerLink]="item.link" class="update-ticker-item">
+    <span class="update-ticker-dot"></span>
+    <span>{{ item.teks }}</span>
+  </a>
+  <span *ngIf="!item.link" class="update-ticker-item">
+    <span class="update-ticker-dot"></span>
+    <span>{{ item.teks }}</span>
+  </span>
+</ng-template>
+
+<div
+  class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] transition-opacity duration-500 lg:hidden touch-none"
+  [class.opacity-0]="!isMenuOpen"
+  [class.opacity-100]="isMenuOpen"
+  [class.pointer-events-none]="!isMenuOpen"
+  (click)="isMenuOpen = false"
+></div>
+
+<div
+  class="fixed top-0 right-0 h-full w-[300px] bg-[#0F2C56] z-[70] shadow-2xl transform transition-transform duration-500 ease-out lg:hidden flex flex-col border-l border-white/10"
+  [ngClass]="isMenuOpen ? 'translate-x-0' : 'translate-x-full'"
+>
+  <div
+    class="flex items-center justify-between p-5 border-b border-white/10 pt-[max(1.25rem,env(safe-area-inset-top))]"
+  >
+    <a routerLink="/" (click)="isMenuOpen = false" class="flex items-center gap-3">
+      <img src="assets/logo.png" alt="Logo" class="h-10 w-auto" />
+      <div class="flex flex-col">
+        <span class="text-white font-Biryani font-bold text-sm leading-tight">Politeknik Negeri Malang</span>
+        <span class="text-[#FF7F11] font-Biryani font-bold text-[10px] uppercase tracking-wider">PSDKU Lumajang</span>
+      </div>
+    </a>
+    <button
+      (click)="isMenuOpen = false"
+      class="h-9 w-9 rounded-full bg-white/5 border border-white/10 text-white flex items-center justify-center hover:bg-[#FF7F11] hover:border-[#FF7F11] transition-all duration-300"
+    >
+      <i class="fa-solid fa-xmark text-base"></i>
+    </button>
+  </div>
+
+  <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1 overscroll-contain pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <a
+      routerLink="/"
+      (click)="isMenuOpen = false"
+      routerLinkActive="bg-white/10 text-white border-l-[#FF7F11]"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 border-l-2 border-transparent hover:bg-white/5 hover:text-white transition-all duration-200 font-inter"
+    >
+      <i class="fa-solid fa-house text-sm w-5 text-center" [class.text-[#FF7F11]]="router.url === '/'"></i>
+      <span class="font-semibold text-sm">Beranda</span>
+    </a>
+
+    <div class="rounded-lg overflow-hidden" [ngClass]="openSection === 'profil' ? 'bg-white/5' : ''">
+      <button
+        (click)="toggleSection('profil')"
+        class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-white/5 transition-colors rounded-lg font-inter active:bg-white/10"
+      >
+        <div class="flex items-center gap-3 text-gray-300">
+          <i class="fa-solid fa-university text-sm w-5 text-center"></i>
+          <span class="font-semibold text-sm">Profil Kampus</span>
+        </div>
+        <i
+          class="fa-solid fa-chevron-down text-[10px] text-gray-500 transition-transform duration-300"
+          [class.rotate-180]="openSection === 'profil'"
+        ></i>
+      </button>
+      <div
+        class="overflow-hidden transition-all duration-300 ease-in-out"
+        [style.max-height]="openSection === 'profil' ? '500px' : '0'"
+      >
+        <div class="py-1 space-y-0.5">
+          <a
+            routerLink="/tentang-kami"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Tentang Kami</a
+          >
+          <a
+            routerLink="/visi-misi"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Visi Misi</a
+          >
+          <a
+            routerLink="/sarana-prasarana"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Sarana & Prasarana</a
+          >
+          <a
+            routerLink="/struktur-organisasi"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Struktur Organisasi</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-lg overflow-hidden" [ngClass]="openSection === 'akademik' ? 'bg-white/5' : ''">
+      <button
+        (click)="toggleSection('akademik')"
+        class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-white/5 transition-colors rounded-lg font-inter active:bg-white/10"
+      >
+        <div class="flex items-center gap-3 text-gray-300">
+          <i class="fa-solid fa-graduation-cap text-sm w-5 text-center"></i>
+          <span class="font-semibold text-sm">Akademik</span>
+        </div>
+        <i
+          class="fa-solid fa-chevron-down text-[10px] text-gray-500 transition-transform duration-300"
+          [class.rotate-180]="openSection === 'akademik'"
+        ></i>
+      </button>
+      <div
+        class="overflow-hidden transition-all duration-300 ease-in-out"
+        [style.max-height]="openSection === 'akademik' ? '500px' : '0'"
+      >
+        <div class="py-1 space-y-0.5">
+          <a
+            routerLink="/prodi-page"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Program Studi</a
+          >
+          <a
+            routerLink="/kurikulum"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Kurikulum</a
+          >
+          <a
+            routerLink="/jadwal-page"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Jadwal Kuliah</a
+          >
+          <a
+            routerLink="/kalender"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Kalender Akademik</a
+          >
+          <a
+            routerLink="/data-dosen"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Direktori Dosen</a
+          >
+          <a
+            routerLink="/jurnal"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Jurnal Akademik</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-lg overflow-hidden" [ngClass]="openSection === 'kemahasiswaan' ? 'bg-white/5' : ''">
+      <button
+        (click)="toggleSection('kemahasiswaan')"
+        class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-white/5 transition-colors rounded-lg font-inter active:bg-white/10"
+      >
+        <div class="flex items-center gap-3 text-gray-300">
+          <i class="fa-solid fa-users text-sm w-5 text-center"></i>
+          <span class="font-semibold text-sm">Kemahasiswaan</span>
+        </div>
+        <i
+          class="fa-solid fa-chevron-down text-[10px] text-gray-500 transition-transform duration-300"
+          [class.rotate-180]="openSection === 'kemahasiswaan'"
+        ></i>
+      </button>
+      <div
+        class="overflow-hidden transition-all duration-300 ease-in-out"
+        [style.max-height]="openSection === 'kemahasiswaan' ? '500px' : '0'"
+      >
+        <div class="py-1 space-y-0.5">
+          <a
+            routerLink="/mahasiswa"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Mahasiswa Aktif</a
+          >
+          <a
+            routerLink="/alumni"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Alumni</a
+          >
+          <a
+            routerLink="/ukm-page"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Organisasi & UKM</a
+          >
+          <a
+            routerLink="/job-portal"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Job Portal</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-lg overflow-hidden" [ngClass]="openSection === 'informasi' ? 'bg-white/5' : ''">
+      <button
+        (click)="toggleSection('informasi')"
+        class="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-white/5 transition-colors rounded-lg font-inter active:bg-white/10"
+      >
+        <div class="flex items-center gap-3 text-gray-300">
+          <i class="fa-solid fa-bullhorn text-sm w-5 text-center"></i>
+          <span class="font-semibold text-sm">Informasi</span>
+        </div>
+        <i
+          class="fa-solid fa-chevron-down text-[10px] text-gray-500 transition-transform duration-300"
+          [class.rotate-180]="openSection === 'informasi'"
+        ></i>
+      </button>
+      <div
+        class="overflow-hidden transition-all duration-300 ease-in-out"
+        [style.max-height]="openSection === 'informasi' ? '500px' : '0'"
+      >
+        <div class="py-1 space-y-0.5">
+          <a
+            routerLink="/berita"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >Pengumuman & Berita</a
+          >
+          <a
+            routerLink="/pmb"
+            (click)="isMenuOpen = false"
+            routerLinkActive="text-[#FF7F11] bg-[#FF7F11]/10"
+            class="block pl-12 pr-4 py-2 text-sm text-gray-400 hover:text-white transition-colors font-inter"
+            >PMB</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-4 border-t border-white/10 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <a
+      href="#hubungi"
+      (click)="scrollToFooter($event); isMenuOpen = false"
+      class="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-[#FF7F11] text-white font-inter font-semibold text-sm hover:bg-[#e57310] active:scale-[0.98] transition-all duration-200"
+    >
+      <i class="fa-solid fa-phone text-xs"></i>
+      <span>Hubungi Kami</span>
+    </a>
+  </div>
+
+  <div class="px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
+    <p class="text-[10px] text-gray-500 font-inter">&copy; 2025 Politeknik Negeri Malang PSDKU Lumajang</p>
+  </div>
+</div>

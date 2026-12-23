@@ -1,0 +1,578 @@
+<section class="relative h-screen w-full overflow-hidden bg-gray-880 group">
+  <div
+    *ngFor="let slide of heroSlides; let i = index"
+    class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+    [ngClass]="{
+      'opacity-100 z-10': i === currentSlide,
+      'opacity-0 z-0': i !== currentSlide,
+    }"
+  >
+    <div
+      class="absolute inset-0 bg-cover bg-center transition-transform duration-[8000ms] ease-out will-change-transform transform-gpu"
+      style="image-rendering: auto"
+      [style.backgroundImage]="'url(' + slide.backgroundImage + ')'"
+      [class.scale-110]="i === currentSlide"
+    ></div>
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+
+    <div class="absolute inset-0 z-20 flex flex-col justify-end pb-20 md:pb-16">
+      <div
+        class="w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
+      >
+        <div
+          class="bg-[#051D47] border-l-4 border-[#FF7F11] py-6 md:py-10 pl-5 md:pl-12 pr-5 md:pr-12 shadow-2xl transition-all duration-1000 ease-out inline-block w-full"
+          [ngClass]="{
+            'translate-x-0 opacity-100': i === currentSlide,
+            '-translate-x-10 opacity-0': i !== currentSlide,
+          }"
+        >
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="flex-1">
+              <a
+                [routerLink]="slide.ctaLink"
+                class="inline-block py-1 px-2.5 rounded text-[#FF7F11] bg-black/40 text-[10px] font-bold uppercase tracking-wider mb-3 transition-all duration-700 delay-300 hover:bg-black/60"
+                [ngClass]="i === currentSlide ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'"
+              >
+                {{ slide.badge }}
+              </a>
+              <h1
+                class="text-2xl md:text-5xl font-bold text-white leading-tight mb-4 transition-all duration-700 delay-500"
+                [ngClass]="i === currentSlide ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'"
+                [innerHTML]="slide.title"
+              ></h1>
+              <p
+                class="text-sm md:text-lg font-medium text-gray-200 transition-all duration-700 delay-700 max-w-2xl"
+                [ngClass]="i === currentSlide ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'"
+              >
+                {{ slide.subtitle }}
+              </p>
+            </div>
+            <div
+              class="transition-all duration-700 delay-[900ms] md:self-end md:mb-2"
+              [ngClass]="i === currentSlide ? 'scale-100 opacity-100' : 'scale-90 opacity-0'"
+            >
+              <a
+                [routerLink]="slide.ctaLink"
+                class="inline-flex items-center gap-2 px-8 py-4 bg-[#FF7F11] hover:bg-[#e06d0b] text-white text-sm font-semibold transition-all rounded shadow-lg hover:translate-x-1 whitespace-nowrap"
+              >
+                <span>{{ slide.ctaText }}</span>
+                <i class="fas fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button
+    (click)="prevSlide()"
+    class="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-14 md:h-14 flex items-center justify-center rounded-full bg-black/30 hover:bg-[#FF7F11] text-white border border-white/20 backdrop-blur transition-all opacity-0 group-hover:opacity-100 duration-300"
+  >
+    <i class="fas fa-chevron-left"></i>
+  </button>
+  <button
+    (click)="nextSlide()"
+    class="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-14 md:h-14 flex items-center justify-center rounded-full bg-black/30 hover:bg-[#FF7F11] text-white border border-white/20 backdrop-blur transition-all opacity-0 group-hover:opacity-100 duration-300"
+  >
+    <i class="fas fa-chevron-right"></i>
+  </button>
+</section>
+
+<section class="py-24 font-['Inter'] relative overflow-hidden bg-slate-50">
+  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+  <div class="relative z-10">
+    <div class="text-center mb-8 max-w-2xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-[#051D47] mb-4 relative inline-block tracking-tighter">
+        Akses Cepat
+        <span class="absolute left-1/2 -translate-x-1/2 -bottom-4 w-16 h-1.5 bg-[#FF7F11] rounded-full"></span>
+      </h2>
+      <p class="text-gray-500 text-lg mt-4 leading-relaxed">Temukan informasi yang Anda butuhkan dengan mudah.</p>
+    </div>
+
+    <div class="flex justify-center items-center gap-3 mt-2 text-gray-400 select-none pointer-events-none opacity-80">
+      <i class="fa-solid fa-arrow-left-long swipe-arrow left-arrow text-orange-600"></i>
+      <span class="block text-center text-sm font-semibold uppercase tracking-widest"
+        >Geser, Tekan Tombol, Atau Gunakan Keyboard untuk menjelajah</span
+      >
+      <i class="fa-solid fa-arrow-right-long swipe-arrow right-arrow text-orange-600"></i>
+    </div>
+
+    <div
+      class="relative mt-12 group/gallery focus-gallery-wrapper max-w-7xl mx-auto px-4"
+      (mouseenter)="stopAutoPlay()"
+      (mouseleave)="startAutoPlay()"
+    >
+      <button
+        (click)="scrollGallery('left', true)"
+        class="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 bg-white/80 backdrop-blur-md hover:bg-[#FF7F11] text-[#051D47] hover:text-white rounded-full shadow-lg hover:shadow-[#FF7F11]/50 items-center justify-center transition-all duration-300 border border-white/20 opacity-0 group-hover/gallery:opacity-100 translate-x-4 group-hover/gallery:translate-x-0"
+      >
+        <i class="fas fa-chevron-left text-lg"></i>
+      </button>
+
+      <div
+        #galleryContainer
+        class="focus-gallery w-full flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-6 pt-2 px-2 mask-image"
+        style="scrollbar-width: none; -ms-overflow-style: none"
+      >
+        <a
+          *ngFor="let item of accessItems"
+          [routerLink]="item.link"
+          class="gallery-item group relative flex-shrink-0 w-[290px] sm:w-[320px] snap-start overflow-hidden rounded-2xl p-8 bg-gradient-to-br from-[#051D47] to-[#0a2b61] text-[#EBF3F4] flex flex-col items-center text-center justify-between shadow-md hover:shadow-2xl hover:shadow-blue-950/50 transition-all duration-500 hover:-translate-y-2 border border-blue-900/30"
+        >
+          <div
+            class="absolute inset-0 opacity-5 pointer-events-none transition-opacity duration-500 group-hover:opacity-10"
+            style="
+              background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.4) 1px, transparent 0);
+              background-size: 16px 16px;
+            "
+          ></div>
+
+          <i
+            class="fa-solid {{
+              item.icon
+            }} absolute -bottom-8 -right-8 text-9xl opacity-[0.03] text-white transform group-hover:scale-125 group-hover:rotate-12 group-hover:opacity-[0.07] transition-all duration-700 ease-out"
+          ></i>
+
+          <div class="relative z-10 flex flex-col items-center w-full">
+            <div
+              class="gallery-icon-wrapper w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-md bg-white/5 border border-white/10 text-[#FF7F11] group-hover:bg-[#FF7F11] group-hover:text-white group-hover:scale-110 group-hover:shadow-[#FF7F11]/30 transition-all duration-300"
+            >
+              <i class="fa-solid {{ item.icon }}"></i>
+            </div>
+
+            <h3
+              class="text-xl font-bold mb-3 leading-tight text-[#EBF3F4] group-hover:text-white transition-colors duration-300"
+            >
+              {{ item.title }}
+            </h3>
+
+            <p
+              class="text-sm leading-relaxed text-white/70 group-hover:text-white/90 transition-colors duration-300 lines-clamp-3"
+            >
+              {{ item.desc }}
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-8 w-full">
+            <span
+              class="inline-flex items-center justify-center w-full bg-white/5 border border-white/10 text-white group-hover:bg-[#FF7F11] group-hover:border-transparent text-xs font-semibold uppercase tracking-wider py-3 px-6 rounded-xl shadow-sm group-hover:shadow-lg group-hover:shadow-[#FF7F11]/20 transition-all duration-300"
+            >
+              Akses Layanan
+              <i
+                class="fas fa-arrow-right ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"
+              ></i>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <button
+        (click)="scrollGallery('right', true)"
+        class="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 bg-white/80 backdrop-blur-md hover:bg-[#FF7F11] text-[#051D47] hover:text-white rounded-full shadow-lg hover:shadow-[#FF7F11]/50 items-center justify-center transition-all duration-300 border border-gray-100 opacity-0 group-hover/gallery:opacity-100 -translate-x-4 group-hover/gallery:translate-x-0"
+      >
+        <i class="fas fa-chevron-right text-lg"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section #aboutSectionRef class="py-24 font-['Inter'] relative overflow-hidden">
+  <div
+    class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] relative z-10"
+  >
+    <div [@fadeSlideUp]="animState.aboutSection" class="text-center mb-20 max-w-3xl mx-auto">
+      <h2
+        class="text-3xl md:text-4xl font-['Inter'] font-bold text-[#051D47] mb-6 relative inline-block tracking-tighter"
+      >
+        Tentang Kami
+        <span class="absolute left-1/2 -translate-x-1/2 -bottom-4 w-16 h-1.5 bg-[#FF7F11] rounded-full"></span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div #aboutImageRef [@fadeSlideLeft]="animState.aboutImage" class="relative group pl-4 pb-4">
+        <div
+          class="absolute top-0 left-0 w-full h-full bg-[#051D47] rounded-3xl -z-10 transform -translate-x-4 -translate-y-4"
+        ></div>
+        <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative z-10 h-[500px]">
+          <img
+            src="assets/hero-bg.png"
+            alt="Kampus Polinema Lumajang"
+            class="w-full h-full object-cover transform transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#051D47]/60 via-transparent to-transparent"></div>
+        </div>
+      </div>
+
+      <div class="space-y-8">
+        <div #aboutTextRef [@fadeSlideRight]="animState.aboutText">
+          <p class="text-xl text-[#051D47] leading-relaxed font-medium">
+            Politeknik Negeri Malang PSDKU Lumajang hadir sebagai inisiatif strategis...
+          </p>
+          <p class="text-gray-600 leading-relaxed text-justify mt-4">
+            Kami menggabungkan kurikulum berbasis industri...
+          </p>
+        </div>
+
+        <div #visionMissionRef [@staggerContainer]="animState.visionMission" class="grid grid-cols-1 gap-5 pt-4">
+          <div
+            class="flex gap-5 p-5 rounded-2xl bg-gradient-to-r from-blue-50/80 to-white border-l-4 border-[#051D47] shadow-xl"
+          >
+            <div class="shrink-0">
+              <div class="w-14 h-14 rounded-xl bg-[#051D47] flex items-center justify-center text-xl text-white">
+                <i class="fa-solid fa-eye"></i>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-bold text-[#051D47] mb-2 font-['Inter'] text-lg">Visi Kampus</h4>
+              <p class="text-sm text-gray-600 italic leading-relaxed">
+                "Menjadi Lembaga Pendidikan Tinggi Vokasi yang Unggul dalam Persaingan Global."
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex gap-5 p-5 rounded-2xl bg-gradient-to-r from-orange-50/80 to-white border-l-4 border-[#FF7F11] shadow-xl"
+          >
+            <div class="shrink-0">
+              <div class="w-14 h-14 rounded-xl bg-[#FF7F11] flex items-center justify-center text-xl text-white">
+                <i class="fa-solid fa-rocket"></i>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-bold text-[#051D47] mb-2 font-['Inter'] text-lg">Misi Utama</h4>
+              <ul class="space-y-2 text-sm text-gray-600">
+                <li class="flex items-start gap-2">
+                  <div class="w-1.5 h-1.5 rounded-full bg-[#FF7F11] mt-1.5 shrink-0"></div>
+                  <span>Menyelenggarakan pendidikan berkualitas.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div #aboutButtonsRef [@fadeSlideUp]="animState.aboutButtons" class="pt-6 flex flex-wrap gap-4">
+          <button
+            routerLink="/tentang-kami"
+            class="px-8 py-3.5 bg-[#051D47] text-white font-bold rounded-xl hover:bg-[#0A2656] transition-all shadow-lg flex items-center justify-center gap-3 group"
+          >
+            <span>Selengkapnya</span>
+            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </button>
+          <a
+            href="assets/file/brosur.pdf"
+            download
+            class="px-8 py-3.5 bg-transparent text-[#051D47] border-2 border-[#051D47] font-bold rounded-xl hover:bg-[#051D47] hover:text-white transition-all flex items-center justify-center gap-3"
+          >
+            <i class="fa-solid fa-download"></i> <span>Unduh Brosur</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 bg-gradient-to-br from-[#051D47] to-[#0A2656] relative overflow-hidden">
+  <div
+    class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] relative z-10"
+  >
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-12 lg:gap-24">
+      <a
+        #statsItem
+        *ngFor="let stat of stats; let i = index"
+        [routerLink]="stat.link"
+        class="text-center group block relative transition-all duration-700"
+        [class.opacity-0]="!statsVisible[i]"
+        [class.translate-y-10]="!statsVisible[i]"
+        [class.opacity-100]="statsVisible[i]"
+        [class.translate-y-0]="statsVisible[i]"
+      >
+        <div
+          class="absolute inset-0 bg-white/5 rounded-2xl scale-0 group-hover:scale-100 transition-transform -z-10"
+        ></div>
+        <div
+          class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-white/10 flex items-center justify-center text-4xl text-[#FF7F11] border-2 border-white/20 group-hover:scale-110 group-hover:bg-[#FF7F11] group-hover:text-white transition-all shadow-lg"
+        >
+          <i class="fa-solid {{ stat.icon }}"></i>
+        </div>
+        <div class="stat-value text-4xl md:text-5xl font-['Biryani'] font-bold text-white mb-2">0</div>
+        <div class="text-sm md:text-base text-white/70 font-medium">
+          {{ stat.label }}
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="pt-24 pb-12 font-['Inter'] overflow-hidden relative">
+  <div
+    class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] relative z-10"
+  >
+    <div #prodiHeaderRef [@fadeSlideUp]="animState.prodiHeader" class="text-center mb-20">
+      <h2
+        class="text-3xl md:text-4xl font-['Inter'] font-bold text-[#051D47] mb-4 relative inline-block tracking-tighter"
+      >
+        Program Studi
+        <span class="absolute left-1/2 -translate-x-1/2 -bottom-4 w-16 h-1.5 bg-[#FF7F11] rounded-full"></span>
+      </h2>
+      <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Pilihan program studi vokasi unggulan.</p>
+    </div>
+
+    <div class="flex flex-col gap-20 md:gap-32">
+      <div
+        #prodiItem
+        *ngFor="let item of prodiList; let i = index; let isEven = even"
+        class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center group"
+      >
+        <div
+          [@fadeSlideLeft]="prodiItemStates[i] && isEven ? 'visible' : 'hidden'"
+          [@fadeSlideRight]="prodiItemStates[i] && !isEven ? 'visible' : 'hidden'"
+          class="relative w-full h-[400px] order-1"
+          [ngClass]="isEven ? 'lg:order-1' : 'lg:order-2'"
+        >
+          <div
+            class="absolute w-[102%] h-[102%] bg-[#051D47] -z-10 rounded-3xl transition-all duration-500"
+            [ngClass]="isEven ? 'top-4 -left-4' : 'top-4 -right-4'"
+          ></div>
+          <div class="w-full h-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white relative">
+            <img
+              [src]="item.img"
+              [alt]="item.name"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+            />
+          </div>
+        </div>
+        <div
+          [@fadeSlideRight]="prodiItemStates[i] && isEven ? 'visible' : 'hidden'"
+          [@fadeSlideLeft]="prodiItemStates[i] && !isEven ? 'visible' : 'hidden'"
+          class="space-y-6 order-2"
+          [ngClass]="isEven ? 'lg:order-2' : 'lg:order-1'"
+        >
+          <div class="flex flex-col gap-4">
+            <span class="w-12 h-1 bg-[#FF7F11] rounded-full"></span>
+            <h3 class="text-2xl md:text-3xl font-['Inter'] font-bold text-[#051D47] tracking-tighter">
+              {{ item.name }}
+            </h3>
+          </div>
+          <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+            {{ item.desc }}
+          </p>
+          <div class="pt-2">
+            <a
+              [routerLink]="item.link"
+              class="inline-flex items-center gap-3 text-[#051D47] font-bold uppercase text-sm border-b-2 border-transparent hover:border-[#FF7F11] transition-all group/link"
+            >
+              Info Selengkapnya
+              <i class="fa-solid fa-arrow-right transform group-hover/link:translate-x-2 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pt-24 pb-12 font-['Inter'] bg-gray-50 relative overflow-hidden">
+  <div
+    class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] relative z-10"
+  >
+    <div #facilitiesHeaderRef [@fadeSlideUp]="animState.facilitiesHeader" class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47] mb-4 relative inline-block">
+        Fasilitas Unggulan
+        <span class="absolute left-1/2 -translate-x-1/2 -bottom-4 w-16 h-1.5 bg-[#FF7F11] rounded-full"></span>
+      </h2>
+    </div>
+
+    <div
+      #facilitiesGridRef
+      [@staggerContainer]="animState.facilitiesGrid"
+      class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10"
+    >
+      <div
+        *ngFor="let facility of facilities"
+        class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full hover:shadow-2xl transition-all duration-500"
+      >
+        <div class="relative h-80 overflow-hidden">
+          <img
+            [src]="facility.image"
+            [alt]="facility.name"
+            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#051d47] via-transparent to-transparent opacity-90"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full flex items-center gap-4">
+            <div
+              class="w-14 h-14 rounded-xl bg-[#FF7F11]/90 backdrop-blur-sm flex items-center justify-center text-white"
+            >
+              <i class="fa-solid {{ facility.icon }}"></i>
+            </div>
+            <h3 class="text-xl md:text-2xl font-bold text-[#FF7F11]">
+              {{ facility.name }}
+            </h3>
+          </div>
+        </div>
+        <div class="p-6 bg-[#051D47] text-white flex-grow">
+          <p class="text-blue-100 text-sm md:text-base leading-relaxed">
+            {{ facility.desc }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 font-['Inter'] relative overflow-hidden">
+  <div
+    class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] relative z-10"
+  >
+    <div #testimonialsHeaderRef [@fadeSlideUp]="animState.testimonialsHeader" class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47] mb-4 relative inline-block">
+        Cerita Alumni
+        <span class="absolute left-1/2 -translate-x-1/2 -bottom-4 w-16 h-1.5 bg-[#FF7F11] rounded-full"></span>
+      </h2>
+    </div>
+
+    <div
+      #testimonialsGridRef
+      [@staggerContainer]="animState.testimonialsGrid"
+      class="grid grid-cols-1 md:grid-cols-3 gap-8"
+    >
+      <div
+        *ngFor="let testimonial of testimonials"
+        class="bg-[#051D47] rounded-3xl p-8 shadow-xl hover:shadow-[#FF7F11]/20 relative overflow-hidden transition-all duration-500"
+      >
+        <div class="relative z-10">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-full overflow-hidden border-4 border-[#FF7F11]/40">
+              <img [src]="testimonial.photo" class="w-full h-full object-cover" />
+            </div>
+            <div>
+              <h4 class="font-bold text-lg text-white">
+                {{ testimonial.name }}
+              </h4>
+              <p class="text-sm text-[#FF7F11] font-semibold">
+                {{ testimonial.role }}
+              </p>
+              <p class="text-xs text-blue-200">{{ testimonial.prodi }}</p>
+            </div>
+          </div>
+          <p class="text-blue-50 text-sm leading-relaxed italic">"{{ testimonial.message }}"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section #partnerHeaderRef class="py-20 bg-gray-50 border-y border-gray-200 overflow-hidden relative font-['Inter']">
+  <div
+    class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] relative z-10"
+  >
+    <div [@fadeSlideUp]="animState.partnerHeader" class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47] relative inline-block">
+        Mitra & Kerjasama Industri
+        <span class="absolute left-1/2 -translate-x-1/2 -bottom-4 w-16 h-1.5 bg-[#FF7F11] rounded-full"></span>
+      </h2>
+      <p class="mt-6 text-gray-500 max-w-2xl mx-auto">Bersinergi menghadirkan kualitas pendidikan vokasi terbaik.</p>
+    </div>
+
+    <div class="marquee-container flex flex-col gap-5">
+      <div #scrollerTrack class="flex overflow-hidden relative w-full mask-gradient py-2">
+        <div class="animate-scroll-left flex gap-6 pr-6">
+          <div
+            *ngFor="let partner of partners"
+            (click)="openPartnerModal(partner)"
+            class="partner-card w-40 h-24 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center p-4 cursor-pointer hover:scale-105 transition-all"
+          >
+            <img
+              [src]="partner.logo"
+              class="w-full h-full object-contain opacity-50 hover:opacity-100 transition-opacity"
+            />
+          </div>
+        </div>
+        <div class="animate-scroll-left flex gap-6 pr-6" aria-hidden="true">
+          <div
+            *ngFor="let partner of partners"
+            (click)="openPartnerModal(partner)"
+            class="partner-card w-40 h-24 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center p-4"
+          >
+            <img [src]="partner.logo" class="w-full h-full object-contain opacity-50 transition-opacity" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="marquee-container flex flex-col gap-5">
+      <div #scrollerTrack class="flex overflow-hidden relative w-full mask-gradient py-2">
+        <div class="animate-scroll-right flex gap-6 pr-6">
+          <div
+            *ngFor="let partner of partners"
+            (click)="openPartnerModal(partner)"
+            class="partner-card w-40 h-24 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center p-4 cursor-pointer hover:scale-105 transition-all"
+          >
+            <img
+              [src]="partner.logo"
+              class="w-full h-full object-contain opacity-50 hover:opacity-100 transition-opacity"
+            />
+          </div>
+        </div>
+        <div class="animate-scroll-right flex gap-6 pr-6" aria-hidden="true">
+          <div
+            *ngFor="let partner of partners"
+            (click)="openPartnerModal(partner)"
+            class="partner-card w-40 h-24 bg-white rounded-xl shadow-sm border border-gray-100 flex items-center justify-center p-4"
+          >
+            <img [src]="partner.logo" class="w-full h-full object-contain opacity-50 transition-opacity" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  #ctaSectionRef
+  [@fadeSlideIn]="animState.ctaSection"
+  class="py-20 bg-gradient-to-r from-[#051D47] via-[#0A2656] to-[#051D47] relative overflow-hidden"
+>
+  <div
+    class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] text-center relative z-10"
+  >
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Siap Menjadi Bagian Dari Kami?</h2>
+    <p class="text-lg text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
+      Bergabunglah dengan ribuan mahasiswa yang telah memulai perjalanan karir mereka.
+    </p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a
+        href="pmb"
+        class="px-8 py-4 bg-[#FF7F11] text-white font-bold rounded-xl hover:bg-[#e57310] transition-all flex items-center gap-3"
+        ><i class="fa-solid fa-rocket"></i><span>Daftar Sekarang</span></a
+      >
+      <a
+        href="#hubungi"
+        class="px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 font-bold rounded-xl hover:bg-white hover:text-[#051D47] transition-all flex items-center gap-3"
+        ><i class="fa-solid fa-phone"></i><span>Hubungi Kami</span></a
+      >
+    </div>
+  </div>
+</section>
+
+<div *ngIf="selectedPartner" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-6" role="dialog">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" (click)="closeModal()"></div>
+  <div class="relative bg-white rounded-2xl w-full max-w-lg shadow-2xl flex flex-col max-h-[90vh] z-10 overflow-hidden">
+    <button
+      (click)="closeModal()"
+      class="absolute top-4 right-4 z-50 p-2 bg-gray-100 hover:bg-gray-200 text-gray-500 rounded-full cursor-pointer"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+    <div class="p-8 text-center bg-gray-50 border-b">
+      <img [src]="selectedPartner.logo" class="w-32 h-32 mx-auto object-contain" />
+      <h3 class="text-2xl font-bold mt-4">{{ selectedPartner.name }}</h3>
+    </div>
+    <div class="p-8 space-y-4">
+      <p><strong>Alamat:</strong> {{ selectedPartner.address }}</p>
+      <p><strong>Email:</strong> {{ selectedPartner.email }}</p>
+    </div>
+  </div>
+</div>

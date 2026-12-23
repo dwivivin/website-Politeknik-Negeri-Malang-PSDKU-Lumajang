@@ -1,0 +1,94 @@
+@if (open) {
+  <div class="fixed inset-0 z-[9999] bg-blue-950/50" (click)="closeModal()" data-lenis-prevent>
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-['Biryani'] font-bold text-white flex items-center gap-3">
+              <i class="fa-solid fa-bullhorn text-[#FFB703]"></i>
+              {{ mode === 'create' ? 'Tambah Info Terkini' : mode === 'update' ? 'Edit Info Terkini' : 'Tinjau Info Terkini' }}
+              @if (mode !== 'create' && initialData?.status) {
+                <app-status [status]="initialData.status"></app-status>
+              }
+            </h2>
+            <p class="text-blue-200 text-sm mt-1">
+              @if (mode != 'tinjau') {
+                Teks ini tampil berjalan di bawah navbar website.
+              }
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition-all"
+          >
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <form (ngSubmit)="submit()" class="space-y-6">
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Teks *</label>
+              <textarea
+                [disabled]="readOnly"
+                rows="4"
+                maxlength="300"
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                [(ngModel)]="form.teks"
+                name="teks"
+                placeholder="Contoh: Pendaftaran mahasiswa baru 2027 telah dibuka."
+                required
+              ></textarea>
+              <p class="text-xs text-slate-400 mt-1 text-right">{{ form.teks?.length ?? 0 }}/300</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Tautan (opsional)</label>
+              <input
+                [disabled]="readOnly"
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                [(ngModel)]="form.link"
+                name="link"
+                maxlength="200"
+                placeholder="/berita atau https://..."
+              />
+              <p class="text-xs text-slate-400 mt-1">Halaman yang dibuka saat teks diklik. Kosongkan kalau tidak perlu.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Tampil</label>
+              <select
+                [disabled]="readOnly"
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none appearance-none cursor-pointer"
+                [(ngModel)]="form.statusTampil"
+                name="statusTampil"
+              >
+                <option value="Aktif">Aktif (ditampilkan)</option>
+                <option value="Nonaktif">Nonaktif (disembunyikan)</option>
+              </select>
+            </div>
+
+            @if (!readOnly) {
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  (click)="closeModal()"
+                  class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 font-bold hover:bg-gray-50 transition-all text-sm"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  class="px-8 py-3 bg-[#051D47] hover:bg-[#0A2656] text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-900/20 transition-all"
+                >
+                  {{ mode === 'create' ? 'Simpan Data' : 'Submit Perubahan' }}
+                </button>
+              </div>
+            }
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+}

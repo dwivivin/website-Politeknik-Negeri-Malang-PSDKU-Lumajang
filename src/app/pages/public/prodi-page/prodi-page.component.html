@@ -1,0 +1,90 @@
+<!-- Hero Section -->
+<div min-h-screen bg-white font-inter relative>
+  <app-hero-section bgText="PROGRAM STUDI">
+    <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a href="/" class="hover:text-white transition-colors">Beranda</a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-white">Akademik</span>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <a href="/prodi-page" class="text-[#FF7F11]">Program Studi</a>
+          </div>
+        </li>
+      </ol>
+    </nav>
+
+    <h1
+      #heroTitleRef
+      hero-title
+      [@staggerContainer]="animState.heroTitle"
+      class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Biryani tracking-tighter"
+    >
+      Program <span class="text-[#FF7F11]">Studi</span>
+    </h1>
+
+    <p
+      #heroTextRef
+      hero-description
+      [@staggerContainer]="animState.heroText"
+      class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light"
+    >
+      Informasi lengkap mengenai program studi yang tersedia di Politeknik Negeri Malang PSDKU Lumajang, termasuk Dosen,
+      Fasilitas, dan Prospek Karir untuk setiap jurusan.
+    </p>
+  </app-hero-section>
+
+  <!-- Program Cards Section -->
+  <section class="relative z-20 -mt-20 px-4 md:px-8 pb-20">
+    <div
+      class="bg-gray-50 rounded-t-[3rem] pt-16 pb-8 -mx-4 md:-mx-8 px-4 md:px-8 border-t border-white/20 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]"
+    >
+      <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-5xl space-y-8">
+        <!-- Program Card -->
+        <a
+          *ngFor="let prodi of programs"
+          [routerLink]="prodi.link"
+          class="group block relative w-full h-64 md:h-72 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500"
+        >
+          <!-- Background Image -->
+          <img
+            [src]="prodi.image"
+            [alt]="prodi.name"
+            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          />
+
+          <!-- Overlay -->
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-[#051D47]/90 via-[#051D47]/70 to-transparent group-hover:from-[#051D47]/95 transition-all duration-500"
+          ></div>
+
+          <!-- Content -->
+          <div class="absolute inset-0 flex flex-col items-start justify-center px-8 md:px-12 z-10">
+            <h2 class="text-2xl md:text-3xl font-['Biryani'] font-bold text-[#EBF3F4] mb-6 drop-shadow-md">
+              {{ prodi.name }}
+            </h2>
+
+            <span
+              class="inline-flex items-center gap-2 bg-[#FF7F11] text-white text-sm font-bold px-6 py-3 rounded-full shadow-lg group-hover:bg-orange-600 group-hover:scale-105 transition-all duration-300"
+            >
+              Lihat Detail
+              <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+            </span>
+          </div>
+
+          <!-- Decorative Element -->
+          <div
+            class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-white/5 to-transparent pointer-events-none"
+          ></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

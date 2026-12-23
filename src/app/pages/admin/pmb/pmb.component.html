@@ -1,0 +1,202 @@
+<app-modals-pmb [open]="showModal" [context]="activeTab" (close)="closeModal()" (submitted)="load()"></app-modals-pmb>
+
+<div class="space-y-6">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+      <h2 class="text-2xl font-['Biryani'] font-bold text-[#051D47]">Data PMB</h2>
+      <p class="text-slate-500 text-sm mt-1">Kelola timeline jalur penerimaan mahasiswa baru dan file brosur.</p>
+    </div>
+    <div class="flex gap-3">
+      <button
+        type="button"
+        class="px-4 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-xl text-sm font-bold hover:bg-slate-50 transition-all flex items-center gap-2"
+        (click)="load()"
+        title="Refresh"
+      >
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+      @if (activeTab === 'keterangan') {
+        <button
+          type="button"
+          class="px-5 py-2.5 bg-[#FF7F11] hover:bg-[#e57310] text-white rounded-xl text-sm font-bold transition-all shadow-lg shadow-orange-500/20 flex items-center gap-2"
+          (click)="openAddModal()"
+        >
+          <i class="fa-solid fa-plus"></i> Tambah Jalur
+        </button>
+      }
+      @if (activeTab === 'brosur') {
+        <button
+          type="button"
+          class="px-5 py-2.5 bg-[#FF7F11] hover:bg-[#e57310] text-white rounded-xl text-sm font-bold transition-all shadow-lg shadow-orange-500/20 flex items-center gap-2"
+          (click)="openAddModal()"
+        >
+          <i class="fa-solid fa-plus"></i> Tambah Brosur
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <button
+      type="button"
+      class="px-4 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-xl text-sm font-bold hover:bg-slate-50 transition-all flex items-center gap-2"
+      (click)="setTab('keterangan')"
+      [class]="activeTab === 'keterangan' ? 'ring-2 ring-[#FF7F11]/30' : ''"
+      title="Keterangan"
+    >
+      <span>Keterangan</span>
+    </button>
+
+    <button
+      type="button"
+      class="px-4 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-xl text-sm font-bold hover:bg-slate-50 transition-all flex items-center gap-2"
+      (click)="setTab('brosur')"
+      [class]="activeTab === 'brosur' ? 'ring-2 ring-[#FF7F11]/30' : ''"
+      title="Brosur"
+    >
+      <span>Brosur</span>
+    </button>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        @if (activeTab === 'keterangan') {
+          <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase font-bold tracking-wider">
+            <tr>
+              <th class="pl-6 pr-2 py-4">No</th>
+              <th class="px-2 py-4">Jalur</th>
+              <th class="px-2 py-4">Timeline</th>
+              <th class="px-2 py-4">Kondisi</th>
+              <th class="px-2 py-4">Status</th>
+              <th class="pl-3 pr-6 py-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-50 text-sm">
+            @for (row of keteranganList; let i = $index; track $index) {
+              <tr class="group hover:bg-slate-50/80 transition-colors">
+                <td class="pl-6 pr-3">{{ i + 1 }}</td>
+                <td class="px-2 py-4">{{ row.payload?.jalur_pendaftaran }}</td>
+                <td class="px-2 py-4">
+                  <span class="block max-w-[360px] truncate">
+                    {{ row.payload?.tanggal_mulai }} -
+                    {{ row.payload?.tanggal_selesai }}
+                  </span>
+                </td>
+                <td class="px-2 py-4">
+                  <span class="text-xs font-semibold text-slate-700">
+                    {{ row.payload?.kondisi }}
+                  </span>
+                </td>
+                <td class="px-2 py-4">
+                  <app-status [status]="row.status"></app-status>
+                </td>
+                <app-action
+                  [id]="row.id_approval_request"
+                  [nameTable]="row.nama_tabel"
+                  [context]="activeTab"
+                  [row]="row"
+                  (deleted)="onDeleted($event)"
+                  (refreshed)="load()"
+                ></app-action>
+              </tr>
+            }
+
+            @if (keteranganList.length == 0) {
+              <tr>
+                <td colspan="7" class="p-12 text-center">
+                  <div
+                    class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300 text-2xl"
+                  >
+                    <i class="fa-solid fa-inbox"></i>
+                  </div>
+                  <h3 class="text-slate-800 font-bold">Data Tidak Ditemukan</h3>
+                  <p class="text-slate-500 text-sm mt-1 mb-4">Coba ubah kata kunci pencarian anda.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+
+          <div
+            class="p-4 border-t border-slate-100 bg-slate-50 flex justify-between items-center text-xs text-slate-500"
+          >
+            <span>
+              Menampilkan
+              <strong>{{ keteranganList.length }}</strong>
+              data
+            </span>
+          </div>
+        }
+
+        @if (activeTab === 'brosur') {
+          <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase font-bold tracking-wider">
+            <tr>
+              <th class="pl-6 pr-2 py-4">No</th>
+              <th class="px-2 py-4">Nama</th>
+              <th class="px-2 py-4">Brosur</th>
+              <th class="px-2 py-4">Kondisi</th>
+              <th class="px-2 py-4">Status</th>
+              <th class="pl-3 pr-6 py-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-50 text-sm">
+            @for (row of brosurList; let j = $index; track $index) {
+              <tr class="group hover:bg-slate-50/80 transition-colors">
+                <td class="pl-6 pr-3">{{ j + 1 }}</td>
+                <td class="px-2 py-4">{{ row.payload?.nama_brosur }}</td>
+                <td class="px-2 py-4">
+                  <span class="inline-flex items-center gap-2 text-slate-600">
+                    <i class="fa-solid fa-file-lines text-slate-400"></i>
+                    {{ row.payload?.file }}
+                  </span>
+                </td>
+                <td class="px-2 py-4">
+                  <span class="text-xs font-semibold text-slate-700">
+                    {{ row.payload?.kondisi }}
+                  </span>
+                </td>
+                <td class="px-2 py-4">
+                  <app-status [status]="row.status"></app-status>
+                </td>
+                <app-action
+                  [id]="row.id_approval_request"
+                  [nameTable]="row.nama_tabel"
+                  [context]="activeTab"
+                  [row]="row"
+                  (deleted)="onDeleted($event)"
+                  (refreshed)="load()"
+                ></app-action>
+              </tr>
+            }
+
+            @if (brosurList.length == 0) {
+              <tr>
+                <td colspan="7" class="p-12 text-center">
+                  <div
+                    class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300 text-2xl"
+                  >
+                    <i class="fa-solid fa-inbox"></i>
+                  </div>
+                  <h3 class="text-slate-800 font-bold">Data Tidak Ditemukan</h3>
+                  <p class="text-slate-500 text-sm mt-1 mb-4">Coba ubah kata kunci pencarian anda.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+
+          <div
+            class="p-4 border-t border-slate-100 bg-slate-50 flex justify-between items-center text-xs text-slate-500"
+          >
+            <span>
+              Menampilkan
+              <strong>{{ brosurList.length }}</strong>
+              data
+            </span>
+          </div>
+        }
+      </table>
+    </div>
+  </div>
+</div>

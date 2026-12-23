@@ -1,0 +1,131 @@
+<div class="min-h-screen bg-[#F8FAFC] font-['Inter'] pb-24">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="min-h-screen flex items-center justify-center">
+    <div class="flex flex-col items-center gap-4">
+      <div class="w-16 h-16 border-4 border-[#0F2C56] border-t-[#FF7F11] rounded-full animate-spin"></div>
+      <p class="text-gray-500 font-medium">Memuat profil dosen...</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <ng-container *ngIf="!loading && dosen">
+    <!-- Hero Profile Header -->
+    <section
+      class="relative bg-gradient-to-br from-[#0F2C56] via-[#0F2C56] to-[#051D47] pt-8 pb-32 px-4 md:px-8 lg:px-16 overflow-hidden"
+    >
+      <div class="absolute inset-0 pointer-events-none">
+        <div
+          class="absolute inset-0 opacity-[0.05]"
+          style="
+            background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0);
+            background-size: 24px 24px;
+          "
+        ></div>
+        <div
+          class="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF7F11]/10 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4"
+        ></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <a
+          routerLink="/data-dosen"
+          class="inline-flex items-center gap-2 text-white/70 hover:text-white transition-all mb-8 group bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/10 hover:bg-white/20"
+        >
+          <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+          <span class="text-sm font-medium">Kembali ke Direktori</span>
+        </a>
+
+        <div class="bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 p-6 md:p-10">
+          <div class="flex flex-col lg:flex-row gap-8 items-start">
+            <div class="relative shrink-0">
+              <div class="relative">
+                <div
+                  class="absolute -inset-2 bg-gradient-to-br from-[#FF7F11] to-[#FFB347] rounded-3xl opacity-50 blur-lg"
+                ></div>
+                <div
+                  class="relative w-40 h-40 md:w-48 md:h-48 rounded-3xl overflow-hidden border-4 border-white shadow-2xl"
+                >
+                  <img src="assets/images.png" alt="Foto Dosen" class="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-[#FF7F11] text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-lg shadow-orange-500/30"
+                >
+                  <i class="fa-solid fa-crown"></i>
+                  {{ dosen.jabatan_fungsional || 'Dosen' }}
+                </span>
+                <span
+                  class="inline-flex items-center gap-2 px-4 py-2 bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-full backdrop-blur-sm border border-white/20"
+                >
+                  <i class="fa-solid fa-graduation-cap"></i>
+                  {{ dosen.prodi?.nama || '-' }}
+                </span>
+              </div>
+
+              <h1 class="text-3xl md:text-5xl font-['Biryani'] font-bold text-white leading-tight mb-4">
+                {{ dosen.nama }}
+              </h1>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 max-w-lg">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                  <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-fingerprint text-[#FF7F11]"></i>
+                  </div>
+                  <p class="text-white/50 text-[10px] uppercase tracking-wider font-semibold">NIP</p>
+                  <p class="text-white font-semibold text-sm truncate">{{ dosen.nip || '-' }}</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                  <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-building-columns text-[#FF7F11]"></i>
+                  </div>
+                  <p class="text-white/50 text-[10px] uppercase tracking-wider font-semibold">Status</p>
+                  <p class="text-white font-semibold text-sm truncate">
+                    {{ dosen.isActive ? 'Aktif' : 'Tidak Aktif' }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Info - Placeholder for future features -->
+    <div class="max-w-7xl mx-auto px-4 md:px-8 -mt-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-12">
+          <div class="bg-white rounded-3xl shadow-lg border border-gray-100 p-8 text-center">
+            <div class="w-16 h-16 bg-[#F8FAFC] rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <i class="fa-solid fa-info-circle text-2xl text-gray-300"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#051D47] mb-2">Informasi Lainnya</h3>
+            <p class="text-gray-500 max-w-md mx-auto">
+              Informasi detail seperti riwayat pendidikan dan penelitian sedang dalam tahap pemeliharaan data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="!loading && !dosen">
+    <div class="min-h-screen flex items-center justify-center px-4">
+      <div class="text-center">
+        <i class="fa-solid fa-user-slash text-6xl text-gray-200 mb-6"></i>
+        <h2 class="text-2xl font-bold text-[#051D47] mb-2">Dosen Tidak Ditemukan</h2>
+        <p class="text-gray-500 mb-8">Maaf, data dosen yang Anda cari tidak tersedia atau telah dihapus.</p>
+        <a
+          routerLink="/data-dosen"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-[#0F2C56] text-white font-bold rounded-xl hover:bg-[#FF7F11] transition-all"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          Kembali ke Direktori
+        </a>
+      </div>
+    </div>
+  </ng-container>
+</div>

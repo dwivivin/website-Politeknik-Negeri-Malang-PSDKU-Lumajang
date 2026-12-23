@@ -1,0 +1,177 @@
+<div class="min-h-screen bg-white font-inter text-slate-800">
+  <app-hero-section bgText="JURNAL">
+    <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a routerLink="/" class="hover:text-white transition-colors">Beranda</a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-white">Akademik</span>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <a routerLink="/jurnal" class="text-[#FF7F11]">Jurnal</a>
+          </div>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 hero-title class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Biryani tracking-tighter">
+      Jurnal <span class="text-[#FF7F11]">Akademik</span>
+    </h1>
+
+    <p hero-description class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light">
+      Kumpulan publikasi ilmiah, penelitian terapan, dan karya akademik civitas Politeknik Negeri Malang PSDKU Lumajang.
+    </p>
+  </app-hero-section>
+
+  <section class="relative z-20 -mt-20 px-4 md:px-8 pb-20">
+    <div
+      class="bg-gray-50 rounded-t-[3rem] pt-12 md:pt-16 pb-12 -mx-4 md:-mx-8 px-4 md:px-8 border-t border-white/20 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]"
+    >
+      <div class="container mx-auto max-w-7xl px-4 md:px-8 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8">
+          <main class="space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-5">
+              <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_190px_150px] gap-3">
+                <label class="relative block">
+                  <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                  <input
+                    type="text"
+                    [(ngModel)]="searchQuery"
+                    placeholder="Cari judul, penulis, atau kata kunci..."
+                    class="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm outline-none focus:border-[#FF7F11] focus:bg-white focus:ring-4 focus:ring-orange-100 transition"
+                  />
+                </label>
+
+                <select
+                  [(ngModel)]="selectedCategory"
+                  class="h-12 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm outline-none focus:border-[#FF7F11] focus:bg-white focus:ring-4 focus:ring-orange-100 transition"
+                >
+                  <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+                </select>
+
+                <select
+                  [(ngModel)]="selectedYear"
+                  class="h-12 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm outline-none focus:border-[#FF7F11] focus:bg-white focus:ring-4 focus:ring-orange-100 transition"
+                >
+                  <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <p class="text-sm text-slate-500">
+                Menampilkan <span class="font-bold text-[#051D47]">{{ filteredJournals.length }}</span> jurnal
+              </p>
+              <button
+                type="button"
+                (click)="resetFilters()"
+                class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#051D47] hover:border-[#FF7F11] hover:text-[#FF7F11] transition"
+              >
+                <i class="fa-solid fa-rotate-left text-xs"></i>
+                Reset
+              </button>
+            </div>
+
+            <article
+              *ngFor="let journal of filteredJournals"
+              class="group rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
+            >
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-full bg-[#051D47]/10 px-3 py-1 text-xs font-bold text-[#051D47]">
+                      {{ journal.category }}
+                    </span>
+                    <span class="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-[#C55B06]">
+                      {{ journal.year }}
+                    </span>
+                    <span class="text-xs font-semibold text-slate-400">{{ journal.volume }}</span>
+                  </div>
+
+                  <h2
+                    class="text-xl md:text-2xl font-Biryani font-bold leading-tight text-[#051D47] group-hover:text-[#FF7F11] transition-colors"
+                  >
+                    {{ journal.title }}
+                  </h2>
+
+                  <p class="text-sm font-semibold text-slate-500">
+                    {{ journal.authors.join(', ') }}
+                  </p>
+
+                  <p class="text-sm md:text-base leading-relaxed text-slate-600">
+                    {{ journal.abstract }}
+                  </p>
+
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <span
+                      *ngFor="let keyword of journal.keywords"
+                      class="rounded-lg bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
+                    >
+                      {{ keyword }}
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  [href]="journal.link"
+                  class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#FF7F11] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-orange-500/20 hover:bg-[#e57310] transition"
+                  aria-label="Buka jurnal"
+                >
+                  <span>Buka</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </article>
+
+            <div
+              *ngIf="filteredJournals.length === 0"
+              class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"
+            >
+              <i class="fa-regular fa-file-lines text-4xl text-slate-300"></i>
+              <h2 class="mt-4 text-xl font-bold text-[#051D47]">Jurnal tidak ditemukan</h2>
+              <p class="mt-2 text-sm text-slate-500">Coba ubah kata kunci, kategori, atau tahun publikasi.</p>
+            </div>
+          </main>
+
+          <aside class="space-y-6">
+            <div class="rounded-2xl bg-[#051D47] p-6 text-white shadow-lg">
+              <p class="text-sm font-semibold uppercase tracking-wide text-[#FF7F11]">Publikasi</p>
+              <h2 class="mt-3 text-2xl font-Biryani font-bold leading-tight">Ruang akses karya ilmiah kampus</h2>
+              <p class="mt-3 text-sm leading-relaxed text-white/70">
+                Halaman ini disiapkan untuk menampilkan publikasi dosen dan mahasiswa berdasarkan bidang keilmuan.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h3 class="text-lg font-Biryani font-bold text-[#051D47]">Bidang Jurnal</h3>
+              <div class="mt-4 space-y-3">
+                <button
+                  *ngFor="let category of categories.slice(1)"
+                  type="button"
+                  (click)="selectedCategory = category"
+                  class="flex w-full items-center justify-between rounded-xl border border-slate-100 px-4 py-3 text-left text-sm font-semibold text-slate-600 hover:border-[#FF7F11] hover:text-[#FF7F11] transition"
+                >
+                  <span>{{ category }}</span>
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-orange-100 bg-orange-50 p-6">
+              <h3 class="text-lg font-Biryani font-bold text-[#051D47]">Informasi Pengelola</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                Konten jurnal dapat dihubungkan ke API atau repositori publikasi resmi saat data sudah tersedia.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

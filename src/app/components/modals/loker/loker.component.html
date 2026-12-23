@@ -1,0 +1,309 @@
+@if (open) {
+  <div class="fixed inset-0 z-[9999] bg-blue-950/50" (click)="closeModal()" data-lenis-prevent>
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-['Biryani'] font-bold text-white flex items-center gap-3">
+              <i class="fa-solid fa-briefcase text-[#FF7F11]"></i>
+              @if (status === 'Pending') {
+                Edit Lowongan Kerja
+              } @else {
+                Preview Lowongan Kerja
+              }
+            </h2>
+            <p class="text-blue-200 text-sm mt-1">
+              @if (status === 'Pending') {
+                Perbarui data lowongan sebelum disetujui.
+              } @else {
+                Data lowongan kerja yang telah disetujui.
+              }
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20"
+          >
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          @if (status === 'Pending') {
+            <form class="space-y-8" (ngSubmit)="submitForm()">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Posisi *</label>
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.posisi"
+                    name="posisi"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Perusahaan *</label
+                  >
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.perusahaan"
+                    name="perusahaan"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Lokasi *</label>
+                  @if (form.lokasi === 'custom') {
+                    <div class="flex items-center gap-3">
+                      <input
+                        class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none text-slate-400 text-sm"
+                        [(ngModel)]="form.lokasiCustom"
+                        name="lokasiCustom"
+                        placeholder="Isi lokasi baru"
+                      />
+                      <button
+                        type="button"
+                        class="px-4 py-3 rounded-xl border border-gray-200 text-gray-600 text-sm font-bold hover:bg-gray-50"
+                        (click)="form.lokasi = ''"
+                      >
+                        Pilih Lokasi
+                      </button>
+                    </div>
+                  } @else {
+                    <select
+                      class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                      [(ngModel)]="form.lokasi"
+                      name="lokasi"
+                    >
+                      <option value="" disabled>Pilih Lokasi</option>
+                      <option value="custom">Tambah Lokasi</option>
+                      <option>Jawa Barat</option>
+                      <option>Jawa Tengah</option>
+                      <option>Jawa Timur</option>
+                      <option>DKI Jakarta</option>
+                      <option>Banten</option>
+                      <option>Bali</option>
+                    </select>
+                  }
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Industri *</label>
+                  @if (form.industri === 'custom') {
+                    <div class="flex items-center gap-3">
+                      <input
+                        class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none text-slate-400 text-sm"
+                        [(ngModel)]="form.industriCustom"
+                        name="industriCustom"
+                        placeholder="Isi industri baru"
+                      />
+                      <button
+                        type="button"
+                        class="px-4 py-3 rounded-xl border border-gray-200 text-gray-600 text-sm font-bold hover:bg-gray-50"
+                        (click)="form.industri = ''"
+                      >
+                        Pilih Industri
+                      </button>
+                    </div>
+                  } @else {
+                    <select
+                      class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                      [(ngModel)]="form.industri"
+                      name="industri"
+                    >
+                      <option value="" disabled>Pilih Industri</option>
+                      <option value="custom">Tambah Industri</option>
+                      <option>Technology</option>
+                      <option>Finance</option>
+                      <option>Healthcare</option>
+                      <option>Education</option>
+                      <option>Marketing</option>
+                    </select>
+                  }
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Range Gaji *</label
+                  >
+                  <select
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.gaji"
+                    name="gaji"
+                  >
+                    <option value="" disabled>Pilih Range</option>
+                    <option>&lt; 5 Juta</option>
+                    <option>5 - 10 Juta</option>
+                    <option>10 - 20 Juta</option>
+                    <option>&gt; 20 Juta</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Pengalaman *</label
+                  >
+                  <select
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.pengalaman"
+                    name="pengalaman"
+                  >
+                    <option value="" disabled>Pilih Pengalaman</option>
+                    <option>Fresh Graduate</option>
+                    <option>1-2 Tahun</option>
+                    <option>3-5 Tahun</option>
+                    <option>5+ Tahun</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Tipe Kerja *</label
+                  >
+                  <select
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.tipe"
+                    name="tipe"
+                  >
+                    <option value="" disabled>Pilih Tipe</option>
+                    <option>Full-time</option>
+                    <option>Part-time</option>
+                    <option>Freelance</option>
+                    <option>Fresh Grad</option>
+                    <option>Remote</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Upload File</label>
+                  <div class="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+                    <input type="file" class="w-full text-sm" />
+                    <span class="text-xs text-slate-400">
+                      @if (form.fileName) {
+                        {{ form.fileName }}
+                      } @else {
+                        No file selected.
+                      }
+                    </span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Pendaftaran Dibuka *</label
+                  >
+                  <input
+                    type="date"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.pendaftaranDibuka"
+                    name="pendaftaranDibuka"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Pendaftaran Ditutup *</label
+                  >
+                  <input
+                    type="date"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.pendaftaranDitutup"
+                    name="pendaftaranDitutup"
+                  />
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  (click)="closeModal()"
+                  class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 font-bold hover:bg-gray-50 transition-all text-sm"
+                >
+                  Tutup
+                </button>
+                <button
+                  type="submit"
+                  class="px-8 py-3 bg-[#051D47] hover:bg-[#0A2656] text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-900/20 transition-all"
+                >
+                  Simpan Perubahan
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="space-y-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="form-label">Posisi</label>
+                  <input class="form-input" [value]="form.posisi" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Perusahaan</label>
+                  <input class="form-input" [value]="form.perusahaan" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Lokasi</label>
+                  <input class="form-input" [value]="form.lokasiCustom || form.lokasi" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Industri</label>
+                  <input class="form-input" [value]="form.industriCustom || form.industri" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Pengalaman</label>
+                  <input class="form-input" [value]="form.pengalaman" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Range Gaji</label>
+                  <input class="form-input" [value]="form.gaji" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Tipe Kerja</label>
+                  <input class="form-input" [value]="form.tipe" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Periode Pendaftaran</label>
+                  <input
+                    class="form-input"
+                    [value]="form.pendaftaranDibuka + ' - ' + form.pendaftaranDitutup"
+                    readonly
+                  />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="form-label">File</label>
+                  <div class="overflow-x-auto">
+                    <table class="w-full border border-slate-200 text-sm">
+                      <thead class="bg-slate-50 text-slate-500 text-xs">
+                        <tr>
+                          <th class="px-3 py-2 text-left">Nama File</th>
+                          <th class="px-3 py-2 text-right">Unduhan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="px-3 py-2">
+                            {{ form.fileName || 'File tidak tersedia' }}
+                          </td>
+                          <td class="px-3 py-2 text-right">
+                            <button type="button" class="text-[#FF7F11] text-xs font-semibold hover:underline">
+                              Unduh
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex justify-end">
+                <button type="button" (click)="closeModal()" class="btn-secondary">Tutup</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,294 @@
+<div class="min-h-screen bg-slate-50 font-inter relative">
+  <div
+    *ngIf="isPageLoading"
+    class="fixed inset-0 z-[9999] bg-white/80 backdrop-blur-sm flex items-center justify-center"
+  >
+    <div class="text-slate-500 font-semibold">Memuat data PMB...</div>
+  </div>
+
+  <app-hero-section bgText="LAYANAN PMB">
+    <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a href="/" class="hover:text-white transition-colors">Beranda</a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-white">Informasi</span>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <a href="/pmb" class="text-[#FF7F11]">PMB</a>
+          </div>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 hero-title class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Inter tracking-tighter">
+      Layanan <span class="text-[#FF7F11]">PMB</span>
+    </h1>
+
+    <p hero-description class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light">
+      Raih masa depan gemilang dengan pendidikan berbasis praktik di Polinema Kampus Lumajang. Kualitas Pusat, Lokasi
+      Lebih Dekat.
+    </p>
+  </app-hero-section>
+
+  <section class="relative z-20 -mt-16 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div #prodiRef [@staggerContainer]="animState.prodi" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div
+          *ngFor="let prodi of prodiList"
+          [routerLink]="prodi.link"
+          class="bg-white p-6 rounded-2xl shadow-xl border-b-4 border-[#FF7F11] hover:-translate-y-2 transition-transform duration-300 cursor-pointer group"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-[#FF7F11] text-xl group-hover:bg-[#FF7F11] group-hover:text-white transition-colors duration-300"
+            >
+              <i [class]="prodi.icon"></i>
+            </div>
+
+            <div>
+              <span class="text-xs font-bold text-slate-400 block">{{ prodi.code }}</span>
+              <h3 class="font-bold text-[#051D47] leading-tight">
+                {{ prodi.name }}
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jalur-seleksi" class="py-20 md:py-28 px-4 md:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-[#FF7F11] font-bold tracking-wider uppercase text-sm mb-2 block">Pendaftaran</span>
+        <h2 class="text-4xl md:text-5xl font-['Inter'] font-bold text-[#051D47] tracking-tighter">Jalur Seleksi</h2>
+        <div class="mt-4 mx-auto w-24 h-1.5 bg-[#FF7F11] rounded-full opacity-80"></div>
+        <p class="mt-4 text-slate-500 max-w-2xl mx-auto">
+          Pilih jalur yang sesuai dengan kualifikasi Anda. Pastikan memilih
+          <strong class="text-[#051D47]">Kampus PSDKU Lumajang</strong> saat melakukan pendaftaran di portal.
+        </p>
+      </div>
+
+      <div #jalurRef [@fadeSlideUp]="animState.jalur" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div
+          *ngFor="let data of data"
+          [class]="
+            'relative p-8 rounded-[2rem] border transition-all duration-300 hover:shadow-2xl flex flex-col h-full ' +
+            data.color
+          "
+        >
+          <div class="absolute top-6 right-6">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/60 backdrop-blur-sm border border-white/50">
+              {{ data.badge }}
+            </span>
+          </div>
+
+          <h3 class="text-3xl font-['Bebas_Neue'] font-bold mb-1 uppercase">
+            {{ data.nama }}
+          </h3>
+          <p class="text-xs font-bold opacity-70 mb-6 uppercase tracking-wider">
+            {{ data.singkatan }}
+          </p>
+
+          <div class="flex-grow space-y-4 mb-8">
+            <p class="text-sm leading-relaxed opacity-90">
+              {{ data.deskripsi }}
+            </p>
+
+            <div class="space-y-3">
+              <div *ngFor="let tgl of data.tanggalList" class="flex items-center gap-3 p-3 bg-white/50 rounded-xl">
+                <i class="fa-regular fa-calendar text-lg opacity-70"></i>
+                <div>
+                  <span class="block text-[10px] uppercase font-bold opacity-60">Pelaksanaan</span>
+                  <span class="font-bold text-sm">{{ tgl }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a
+            [href]="data.link"
+            target="_blank"
+            class="w-full py-4 rounded-xl font-bold text-center bg-white shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 group"
+          >
+            {{ data.linkText }}
+            <i class="fa-solid fa-arrow-right-long transition-transform group-hover:translate-x-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-28 h-[400px] bg-[#051D47] relative overflow-visible z-30 flex items-center">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div
+        class="absolute top-0 right-0 w-96 h-96 bg-[#FF7F11] rounded-full blur-[128px] opacity-20 translate-x-1/2 -translate-y-1/2"
+      ></div>
+      <div
+        class="absolute bottom-0 left-0 w-64 h-64 bg-blue-500 rounded-full blur-[100px] opacity-20 -translate-x-1/3 translate-y-1/3"
+      ></div>
+    </div>
+
+    <div class="w-full max-w-[1400px] h-[800px] mx-auto px-4 relative flex justify-center items-center">
+      <div
+        #brosurRef
+        [@rushSlideLeft]="animState.brosur"
+        class="relative z-40 transform -rotate-3 hover:rotate-0 transition-transform duration-500 ease-out w-full max-w-[1000px] aspect-video bg-white rounded-2xl shadow-[0_35px_60px_-15px_rgba(0,0,0,0.5)] border-8 border-white group cursor-pointer"
+        (click)="!isBrosurLoading && brosurFullImages.length > 0 && toggleModal(true)"
+      >
+        <div
+          *ngIf="isBrosurLoading"
+          class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 gap-3 bg-slate-50 rounded-xl"
+        >
+          <i class="fa-solid fa-circle-notch fa-spin text-3xl text-[#FF7F11]"></i>
+          <span class="text-sm font-medium animate-pulse">Menyiapkan Preview...</span>
+        </div>
+
+        <img
+          *ngIf="!isBrosurLoading && brosurFullImages.length > 0"
+          [src]="brosurFullImages[previewIndex]"
+          alt="Preview Brosur"
+          class="w-full h-full object-cover rounded-xl"
+        />
+
+        <div
+          *ngIf="!isBrosurLoading && brosurFullImages.length === 0"
+          class="absolute inset-0 flex flex-col items-center justify-center text-slate-400 bg-slate-100 rounded-xl"
+        >
+          <span class="text-xs">Preview tidak tersedia</span>
+        </div>
+
+        <div
+          class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        >
+          <span
+            class="bg-[#FF7F11] text-white px-6 py-3 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform"
+          >
+            <i class="fa-solid fa-expand mr-2"></i> Perbesar
+          </span>
+        </div>
+
+        <ng-container *ngIf="!isBrosurLoading && brosurFullImages.length > 0">
+          <button
+            *ngIf="previewIndex > 0"
+            (click)="prevPreview($event); $event.stopPropagation()"
+            class="absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white text-[#051D47] rounded-full shadow-xl hover:bg-[#FF7F11] hover:text-white transition-colors flex items-center justify-center z-50"
+          >
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button
+            *ngIf="previewIndex < brosurFullImages.length - 1"
+            (click)="nextPreview($event); $event.stopPropagation()"
+            class="absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 bg-white text-[#051D47] rounded-full shadow-xl hover:bg-[#FF7F11] hover:text-white transition-colors flex items-center justify-center z-50"
+          >
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-28 px-4 md:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-['Inter'] font-bold text-[#051D47] tracking-tighter">Sudah Mendaftar?</h2>
+      <div class="mt-4 mx-auto w-24 h-1.5 bg-[#FF7F11] rounded-full opacity-80"></div>
+      <p class="mt-4 text-slate-500 max-w-2xl mx-auto">Akses menu cepat untuk kelanjutan proses pendaftaran Anda</p>
+    </div>
+
+    <div #utilityRef [@staggerContainer]="animState.utility" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a
+        *ngFor="let item of utilityMenu"
+        [href]="item.link"
+        target="_blank"
+        class="group bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl hover:border-[#FF7F11]/30 transition-all duration-300"
+      >
+        <div
+          class="w-12 h-12 rounded-xl bg-slate-50 text-[#051D47] group-hover:bg-[#FF7F11] group-hover:text-white flex items-center justify-center text-xl mb-4 transition-colors"
+        >
+          <i [class]="item.icon"></i>
+        </div>
+        <h3 class="font-bold text-lg text-[#051D47] mb-2 group-hover:text-[#FF7F11] transition-colors">
+          {{ item.title }}
+        </h3>
+        <p class="text-sm text-slate-500">{{ item.desc }}</p>
+      </a>
+    </div>
+
+    <div class="mt-16 text-center">
+      <a
+        href="https://www.polinema.ac.id/akademik/calon-mahasiswa/penerimaan-mahasiswa-baru/"
+        target="_blank"
+        class="inline-block text-slate-400 hover:text-[#051D47] font-medium transition-colors border-b border-transparent hover:border-[#051D47]"
+      >
+        Informasi lebih lengkap di Website Pusat &rarr;
+      </a>
+    </div>
+  </section>
+
+  <div *ngIf="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center px-4" [@scaleIn]>
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity" (click)="toggleModal(false)"></div>
+
+    <div
+      class="bg-white rounded-3xl w-full max-w-4xl h-[800px] max-h-[95vh] overflow-hidden relative shadow-2xl flex flex-col z-10"
+    >
+      <div class="p-4 border-b flex justify-between items-center bg-slate-50 shrink-0 z-20 relative">
+        <h3 class="font-bold text-[#051D47]">E-Brosur (Halaman {{ previewIndex + 1 }})</h3>
+        <button
+          (click)="toggleModal(false)"
+          class="w-8 h-8 rounded-full bg-slate-200 hover:bg-red-100 hover:text-red-600 flex items-center justify-center transition-colors"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div
+        class="overflow-hidden bg-slate-900 flex justify-center items-center flex-1 relative select-none"
+        [ngClass]="{
+          'cursor-grab': !isDragging && zoomLevel > 1,
+          'cursor-grabbing': isDragging,
+          'cursor-default': zoomLevel === 1,
+        }"
+        (wheel)="onWheel($event)"
+        (mousedown)="onMouseDown($event)"
+        (mousemove)="onMouseMove($event)"
+        (mouseup)="onMouseUpOrLeave()"
+        (mouseleave)="onMouseUpOrLeave()"
+        (touchstart)="onTouchStart($event)"
+        (touchmove)="onTouchMove($event)"
+        (touchend)="onTouchEnd($event)"
+      >
+        <div
+          *ngIf="zoomLevel === 1"
+          class="absolute bottom-4 left-0 right-0 text-center pointer-events-none z-10 opacity-50 text-white text-xs"
+        >
+          <p><i class="fa-solid fa-arrow-up"></i> Swipe Up untuk menutup</p>
+        </div>
+
+        <img
+          [src]="brosurFullImages[previewIndex]"
+          alt="Brosur Halaman {{ previewIndex + 1 }}"
+          class="max-w-full h-auto shadow-md object-contain transition-transform duration-75 origin-center"
+          [style.transform]="'translate3d(' + translateX + 'px, ' + translateY + 'px, 0) scale(' + zoomLevel + ')'"
+        />
+      </div>
+
+      <div class="p-4 border-t bg-white flex justify-center gap-3 shrink-0 z-20 relative">
+        <a
+          [href]="brosurPdfUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-2 rounded-xl bg-[#051D47] text-white font-bold hover:bg-[#03112b] transition-colors flex items-center gap-2"
+        >
+          <i class="fa-solid fa-download"></i> Download PDF
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

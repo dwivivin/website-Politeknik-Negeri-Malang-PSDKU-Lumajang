@@ -1,0 +1,33 @@
+<section
+  class="relative w-full overflow-hidden bg-[#0F2C56] text-white h-[400px] md:h-[400px] flex flex-col justify-center px-4 md:px-8 lg:px-16 pt-16 md:pt-20"
+>
+  <div
+    #heroBgRef
+    [@fadeSlideRight]="animState.heroBg"
+    class="absolute top-0 left-0 w-full h-full pointer-events-none flex items-center overflow-hidden"
+  >
+    <div class="opacity-5 flex whitespace-nowrap">
+      <div class="animate-loop-scroll text-[400px] font-bebas leading-none select-none pr-10">
+        {{ bgText }}
+      </div>
+
+      <div class="animate-loop-scroll text-[400px] font-bebas leading-none select-none pr-10" aria-hidden="true">
+        {{ bgText }}
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="relative z-10 w-full max-w-7xl mx-auto mb-40 md:mb-40"
+    #heroContentRef
+    [@staggerContainer]="animState.heroContent"
+  >
+    <ng-content select="[hero-breadcrumb]"></ng-content>
+    <div class="mb-4 md:mb-6">
+      <ng-content select="[hero-title]"></ng-content>
+    </div>
+    <div class="text-white/60 max-w-[800px] text-base md:text-xl leading-relaxed font-light">
+      <ng-content select="[hero-description]"></ng-content>
+    </div>
+  </div>
+</section>

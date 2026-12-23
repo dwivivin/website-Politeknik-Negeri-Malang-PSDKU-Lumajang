@@ -1,0 +1,478 @@
+<!-- Hero Section -->
+<app-hero-section bgText="NEWS UPDATE">
+  <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+      <li class="inline-flex items-center">
+        <a href="/" class="hover:text-white transition-colors">Beranda</a>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+          <span class="text-white">Informasi</span>
+        </div>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+          <a href="/berita" class="text-[#FF7F11]">Berita</a>
+        </div>
+      </li>
+    </ol>
+  </nav>
+
+  <h1 hero-title class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Inter tracking-tighter">
+    Berita <span class="text-[#FF7F11]">Terbaru</span>
+  </h1>
+
+  <p hero-description class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light">
+    Temukan informasi terkini seputar kampus, akademik, kemahasiswaan, dan event menarik lainnya
+  </p>
+</app-hero-section>
+
+<!-- Sticky Filter Bar -->
+<section class="sticky top-20 z-40 -mt-12 px-4 md:px-6 lg:px-8 mb-12">
+  <div class="max-w-6xl mx-auto">
+    <div
+      class="bg-white rounded-2xl shadow-2xl shadow-black/10 p-4 md:p-6 border border-gray-100 backdrop-blur-xl bg-white/95"
+    >
+      <div class="flex flex-col md:flex-row gap-4 items-center">
+        <!-- Search -->
+        <div class="flex-1 relative w-full">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            (input)="onSearch()"
+            placeholder="Cari berita terkini..."
+            class="w-full pl-12 pr-4 py-3 bg-gray-50 border-0 rounded-xl focus:ring-2 focus:ring-[#FF7F11]/30 focus:bg-white transition-all outline-none text-gray-700 placeholder-gray-400"
+          />
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 w-full md:w-auto scrollbar-hide">
+          <button
+            *ngFor="let cat of categories"
+            (click)="selectCategory(cat.value)"
+            [class]="
+              selectedCategory === cat.value
+                ? 'px-5 py-2.5 bg-[#051D47] text-white rounded-xl font-semibold whitespace-nowrap transition-all shadow-lg shadow-blue-900/20'
+                : 'px-5 py-2.5 bg-gray-100 text-gray-600 hover:bg-gray-200 rounded-xl font-medium whitespace-nowrap transition-all'
+            "
+          >
+            {{ cat.label }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Breaking News Ticker -->
+<section class="px-4 md:px-6 lg:px-8 mb-8" *ngIf="breakingNews.length > 0 && !isFiltering">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center gap-4 bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl">
+      <span class="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded uppercase tracking-wider shrink-0"
+        >Breaking</span
+      >
+      <div class="flex-1 overflow-hidden flex whitespace-nowrap group">
+        <!-- Block 1 -->
+        <div class="animate-loop-scroll flex shrink-0 group-hover:[animation-play-state:paused]">
+          <span *ngFor="let news of breakingNews" class="inline-flex items-center">
+            <a [routerLink]="['/berita', news.id]" class="text-red-700 font-semibold hover:underline mr-8">
+              {{ news.title }}
+            </a>
+            <span class="text-red-300 mr-8">•</span>
+          </span>
+        </div>
+        <!-- Block 2 (Duplicate) -->
+        <div class="animate-loop-scroll flex shrink-0 group-hover:[animation-play-state:paused]" aria-hidden="true">
+          <span *ngFor="let news of breakingNews" class="inline-flex items-center">
+            <a [routerLink]="['/berita', news.id]" class="text-red-700 font-semibold hover:underline mr-8">
+              {{ news.title }}
+            </a>
+            <span class="text-red-300 mr-8">•</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured & Latest Grid (ABC News Style) -->
+<section class="px-4 md:px-6 lg:px-8 mb-16" *ngIf="featuredNews && !isFiltering">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Main Featured (8 cols) -->
+      <div class="lg:col-span-8">
+        <a
+          [routerLink]="['/berita', featuredNews.id]"
+          class="group block relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl"
+        >
+          <img
+            [src]="featuredNews.image"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90"></div>
+
+          <div class="absolute top-4 left-4">
+            <span
+              class="px-4 py-1.5 text-white text-sm font-bold rounded-full uppercase tracking-wider"
+              [ngClass]="featuredNews._type === 'pengumuman' ? 'bg-[#FF7F11]' : 'bg-[#051D47]'"
+            >
+              {{ featuredNews.typeLabel }} • {{ featuredNews.category }}
+            </span>
+          </div>
+
+          <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+            <div class="flex items-center gap-3 text-white/80 text-sm mb-3">
+              <span class="flex items-center gap-1"><i class="fa-regular fa-clock"></i> {{ featuredNews.date }}</span>
+              <span>•</span>
+              <span class="flex items-center gap-1"
+                ><i class="fa-regular fa-eye"></i> {{ featuredNews.views }} views</span
+              >
+            </div>
+            <h2
+              class="text-2xl md:text-3xl lg:text-4xl font-['Biryani'] font-bold text-white leading-tight group-hover:text-[#FF7F11] transition-colors"
+            >
+              {{ featuredNews.title }}
+            </h2>
+            <p class="text-white/80 mt-3 line-clamp-2 text-lg">
+              {{ featuredNews.excerpt }}
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Side Latest News (4 cols) -->
+      <div class="lg:col-span-4 flex flex-col gap-4" *ngIf="latestNews.length > 0">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-bold text-[#051D47]">Terbaru</h3>
+          <a routerLink="/berita" class="text-[#FF7F11] text-sm font-semibold hover:underline">Lihat Semua</a>
+        </div>
+
+        <a
+          *ngFor="let news of latestNews"
+          [routerLink]="['/berita', news.id]"
+          class="group flex gap-4 p-3 rounded-xl hover:bg-gray-50 transition-all border border-transparent hover:border-gray-100"
+        >
+          <div class="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden">
+            <img
+              [src]="news.image"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-center">
+            <span
+              class="text-[11px] font-bold uppercase tracking-wider mb-1"
+              [ngClass]="news._type === 'pengumuman' ? 'text-[#FF7F11]' : 'text-[#051D47]'"
+              >{{ news.typeLabel }} • {{ news.category }}</span
+            >
+            <h4
+              class="text-sm font-bold text-gray-900 line-clamp-2 group-hover:text-[#051D47] transition-colors leading-snug"
+            >
+              {{ news.title }}
+            </h4>
+            <span class="text-xs text-gray-500 mt-2 flex items-center gap-1">
+              <i class="fa-regular fa-clock text-[10px]"></i> {{ news.date }}
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Masonry Grid Section (ABC News Inspired) -->
+<section class="px-4 md:px-6 lg:px-8 mb-16 bg-gray-50 py-16">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h2 class="text-3xl font-['Biryani'] font-bold text-[#051D47]">Berita Lainnya</h2>
+        <div class="h-1 w-20 bg-[#FF7F11] rounded-full mt-2"></div>
+      </div>
+
+      <!-- View Toggle -->
+      <div class="flex gap-2 bg-white p-1 rounded-lg shadow-sm border border-gray-200">
+        <button
+          (click)="viewMode = 'grid'"
+          [class]="
+            viewMode === 'grid'
+              ? 'p-2 rounded bg-[#051D47] text-white'
+              : 'p-2 rounded text-gray-500 hover:text-gray-700'
+          "
+        >
+          <i class="fa-solid fa-table-cells"></i>
+        </button>
+        <button
+          (click)="viewMode = 'list'"
+          [class]="
+            viewMode === 'list'
+              ? 'p-2 rounded bg-[#051D47] text-white'
+              : 'p-2 rounded text-gray-500 hover:text-gray-700'
+          "
+        >
+          <i class="fa-solid fa-list"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      [class]="viewMode === 'list' ? 'grid-cols-1' : ''"
+    >
+      <article
+        *ngFor="let news of filteredNews; let i = index"
+        [routerLink]="['/berita', news.id]"
+        class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 cursor-pointer"
+        [class]="viewMode === 'list' ? 'flex flex-row' : 'flex flex-col'"
+        [style.animation-delay]="i * 50 + 'ms'"
+      >
+        <!-- Image -->
+        <div
+          class="relative overflow-hidden bg-gray-100"
+          [class]="viewMode === 'list' ? 'w-48 h-32 md:h-40 shrink-0' : 'aspect-video'"
+        >
+          <img
+            [src]="news.image"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          ></div>
+          <div class="absolute top-3 left-3">
+            <span
+              class="px-3 py-1 backdrop-blur-sm text-xs font-bold rounded-full uppercase"
+              [ngClass]="news._type === 'pengumuman' ? 'bg-[#FF7F11] text-white' : 'bg-white/90 text-[#051D47]'"
+            >
+              {{ news.typeLabel }} • {{ news.category }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center gap-2 text-xs text-gray-500 mb-2">
+            <span class="flex items-center gap-1"><i class="fa-regular fa-calendar"></i> {{ news.date }}</span>
+            <span>•</span>
+            <span class="flex items-center gap-1"
+              ><i class="fa-regular fa-clock"></i> {{ news.readTime }} min read</span
+            >
+          </div>
+
+          <h3
+            class="font-bold text-gray-900 line-clamp-2 group-hover:text-[#FF7F11] transition-colors mb-2 leading-snug"
+            [class]="viewMode === 'list' ? 'text-lg' : 'text-base'"
+          >
+            {{ news.title }}
+          </h3>
+
+          <p class="text-gray-600 text-sm line-clamp-2 mb-4 flex-1">
+            {{ news.excerpt }}
+          </p>
+
+          <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+            <span
+              class="text-xs font-semibold text-[#051D47] group-hover:text-[#FF7F11] transition-colors flex items-center gap-1"
+            >
+              Baca Selengkapnya
+              <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+            </span>
+            <button
+              (click)="toggleBookmark(news.id, $event)"
+              class="text-gray-400 hover:text-[#FF7F11] transition-colors"
+            >
+              <i class="fa-solid fa-bookmark" [class]="isBookmarked(news.id) ? 'text-[#FF7F11]' : ''"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div *ngIf="filteredNews.length === 0 && !loading" class="col-span-3 text-center py-16">
+        <i class="fa-solid fa-folder-open text-5xl text-gray-300 mb-4"></i>
+        <h3 class="text-xl font-bold text-gray-400">Belum ada informasi</h3>
+        <p class="text-gray-400 mt-2">
+          Saat ini belum ada berita atau pengumuman untuk kategori
+          <span class="font-semibold text-[#051D47]">{{ selectedCategory }}</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Load More -->
+    <div class="text-center mt-10" *ngIf="hasMoreNews">
+      <button
+        (click)="loadMore()"
+        [disabled]="loading"
+        class="px-8 py-3 bg-white border-2 border-[#051D47] text-[#051D47] font-bold rounded-xl hover:bg-[#051D47] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
+      >
+        <i class="fa-solid fa-spinner fa-spin" *ngIf="loading"></i>
+        <span>{{ loading ? 'Memuat...' : 'Muat Lebih Banyak' }}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Agenda Section (Redesigned) -->
+<section class="py-16 bg-[#051D47] relative overflow-hidden">
+  <div
+    class="absolute inset-0 opacity-[0.03]"
+    style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px"
+  ></div>
+
+  <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
+    <div class="flex flex-col lg:flex-row gap-12 items-start">
+      <!-- Left: Title & Image -->
+      <div class="lg:w-1/3">
+        <h2 class="text-3xl md:text-4xl font-['Biryani'] font-bold text-white mb-4">
+          Agenda <span class="text-[#FF7F11]">Mendatang</span>
+        </h2>
+        <p class="text-white/70 mb-8">Jangan lewatkan event dan kegiatan penting kampus kami.</p>
+
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <img
+            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600"
+            alt="Agenda"
+            class="w-full h-64 object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#051D47] to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <span class="text-[#FF7F11] font-bold text-sm uppercase tracking-wider">Featured Event</span>
+            <h3 class="text-white font-bold text-lg mt-1">Campus Festival 2026</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Agenda List -->
+      <div class="lg:w-2/3 w-full">
+        <div class="space-y-4">
+          <div
+            *ngFor="let agenda of agendaList; let i = index"
+            class="group bg-white/5 backdrop-blur-sm rounded-xl p-5 border border-white/10 hover:bg-white/10 transition-all cursor-pointer"
+            (click)="openAgendaDetail(agenda)"
+          >
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+              <!-- Date Box -->
+              <div class="flex md:flex-col items-center md:items-center gap-3 md:gap-0 md:w-20 shrink-0">
+                <div
+                  class="w-14 h-14 md:w-16 md:h-16 bg-[#FF7F11] rounded-xl flex flex-col items-center justify-center text-white shadow-lg"
+                >
+                  <span class="text-xl md:text-2xl font-bold leading-none">{{ agenda.date.split(' ')[0] }}</span>
+                  <span class="text-xs uppercase mt-0.5">{{ agenda.date.split(' ')[1] }}</span>
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class="flex-1 min-w-0">
+                <h4 class="text-white font-bold text-lg mb-2 group-hover:text-[#FF7F11] transition-colors line-clamp-2">
+                  {{ agenda.title }}
+                </h4>
+                <div class="flex flex-wrap gap-4 text-sm text-white/60">
+                  <span class="flex items-center gap-2"
+                    ><i class="fa-regular fa-clock text-[#FF7F11]"></i> {{ agenda.time }}</span
+                  >
+                  <span class="flex items-center gap-2"
+                    ><i class="fa-solid fa-location-dot text-[#FF7F11]"></i> {{ agenda.location }}</span
+                  >
+                </div>
+              </div>
+
+              <!-- Arrow -->
+              <div
+                class="hidden md:flex w-10 h-10 rounded-full bg-white/10 items-center justify-center group-hover:bg-[#FF7F11] transition-colors"
+              >
+                <i class="fa-solid fa-arrow-right text-white"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a
+          routerLink="/agenda"
+          class="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-[#FF7F11] text-white font-bold rounded-xl hover:bg-orange-600 transition-all shadow-lg hover:shadow-orange-500/30"
+        >
+          Lihat Semua Agenda
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Info Updates (Card Grid) -->
+<section class="py-16 px-4 md:px-6 lg:px-8" *ngIf="!isFiltering">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-['Biryani'] font-bold text-[#051D47] mb-3">Info Update</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">
+        Informasi penting dan pengumuman terkini seputar perkuliahan dan layanan kampus
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <a
+        *ngFor="let info of infoUpdates"
+        [routerLink]="['/berita', info.id]"
+        class="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 overflow-hidden"
+      >
+        <!-- Accent Line -->
+        <div
+          class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#051D47] to-[#FF7F11] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+        ></div>
+
+        <!-- Icon -->
+        <div
+          class="w-12 h-12 bg-[#051D47]/5 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#FF7F11] group-hover:text-white transition-colors text-[#051D47]"
+        >
+          <i class="fa-solid fa-bullhorn text-xl"></i>
+        </div>
+
+        <!-- Date Badge -->
+        <div
+          class="inline-flex items-center gap-1 px-3 py-1 bg-orange-50 text-[#FF7F11] text-xs font-bold rounded-full mb-3"
+        >
+          <i class="fa-regular fa-calendar"></i> {{ info.date }}
+        </div>
+
+        <h4 class="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-[#051D47] transition-colors">
+          {{ info.title }}
+        </h4>
+
+        <p class="text-gray-600 text-sm line-clamp-2 mb-4">
+          {{ info.excerpt }}
+        </p>
+
+        <span
+          class="inline-flex items-center gap-1 text-sm font-semibold text-[#FF7F11] group-hover:gap-2 transition-all"
+        >
+          Detail <i class="fa-solid fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-16 px-4 md:px-6 lg:px-8 bg-gradient-to-br from-[#051D47] to-blue-900">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl font-['Biryani'] font-bold text-white mb-4">Jangan Ketinggalan Berita</h2>
+    <p class="text-white/70 mb-8">
+      Berlangganan newsletter kami untuk mendapatkan update terbaru langsung ke email Anda
+    </p>
+
+    <form (submit)="subscribeNewsletter($event)" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+      <input
+        type="email"
+        placeholder="Masukkan email Anda"
+        class="flex-1 px-6 py-4 rounded-xl border-0 focus:ring-2 focus:ring-[#FF7F11] outline-none text-gray-800"
+        required
+      />
+      <button
+        type="submit"
+        class="px-8 py-4 bg-[#FF7F11] text-white font-bold rounded-xl hover:bg-orange-600 transition-all shadow-lg hover:shadow-orange-500/30 whitespace-nowrap"
+      >
+        Berlangganan
+      </button>
+    </form>
+  </div>
+</section>

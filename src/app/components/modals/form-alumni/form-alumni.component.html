@@ -1,0 +1,134 @@
+<div class="fixed inset-0 z-[9999] bg-blue-950/50" *ngIf="open" (click)="close()" data-lenis-prevent>
+  <div class="min-h-screen flex items-center justify-center p-4">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header flex justify-between items-center">
+        <div>
+          <h2 class="text-2xl font-['Biryani'] font-bold text-white flex items-center gap-3">
+            <i class="fa-solid fa-user-graduate text-[#FF7F11]"></i> Tambah Data Alumni
+          </h2>
+          <p class="text-blue-200 text-sm mt-1">Lengkapi formulir di bawah ini untuk menambahkan data Alumni.</p>
+        </div>
+        <button
+          type="button"
+          (click)="close()"
+          class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition-all"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form (ngSubmit)="submit()" class="space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">NIM *</label>
+              <input
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                [(ngModel)]="form.nim"
+                name="nim"
+                placeholder="Contoh: 243107040026"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Nama *</label>
+              <input
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                [(ngModel)]="form.nama"
+                name="nama"
+                placeholder="Contoh: Aprintan Dwi Cahyani"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Jenis Kelamin *</label>
+              <select
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none appearance-none cursor-pointer"
+                [(ngModel)]="form.jenisKelamin"
+                name="jenisKelamin"
+                required
+              >
+                <option value="" disabled selected>Pilih</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Prodi *</label>
+              <select
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none appearance-none cursor-pointer"
+                [(ngModel)]="form.prodi"
+                name="prodi"
+                required
+              >
+                <option value="" disabled selected>Pilih Prodi</option>
+                <option *ngFor="let prodi of prodiList" [value]="prodi">
+                  {{ prodi }}
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Tahun Lulus *</label>
+              <input
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                [(ngModel)]="form.tahunLulus"
+                name="tahunLulus"
+                placeholder="Contoh: 2023"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Pekerjaan</label>
+              <input
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                [(ngModel)]="form.pekerjaan"
+                name="pekerjaan"
+                placeholder="Contoh: Software Developer"
+              />
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Perusahaan</label>
+              <input
+                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                [(ngModel)]="form.perusahaan"
+                name="perusahaan"
+                placeholder="Contoh: PT Teknologi Nusantara"
+              />
+            </div>
+          </div>
+
+          <div class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Foto Alumni</label>
+            <div class="flex items-center gap-3">
+              <input type="file" (change)="onFileSelected($event)" class="text-sm" />
+              <span class="text-xs text-slate-400">{{ selectedFileName || 'No file selected.' }}</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+            <button
+              type="button"
+              (click)="close()"
+              class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 font-bold hover:bg-gray-50 transition-all text-sm"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              [disabled]="loading"
+              class="px-8 py-3 bg-[#051D47] hover:bg-[#0A2656] text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-900/20 transition-all disabled:bg-gray-400 disabled:cursor-not-allowed"
+            >
+              Simpan Data
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

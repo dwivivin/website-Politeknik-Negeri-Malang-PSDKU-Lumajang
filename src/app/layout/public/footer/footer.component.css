@@ -1,0 +1,146 @@
+.social-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f2c56;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+  height: 50px;
+  width: 200px;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social-card svg {
+  height: 20px;
+}
+
+.social-card::before,
+.social-card::after {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: 50%;
+  height: 100%;
+  transition: 0.25s linear;
+  z-index: 1;
+}
+
+.social-card::before {
+  content: '';
+  left: 0;
+  justify-content: flex-end;
+  background-color: #051d47;
+}
+
+.social-card::after {
+  content: '';
+  right: 0;
+  justify-content: flex-start;
+  background-color: #0a2656;
+}
+
+/* CHANGED: Hover replaced with .expanded class for click-based interaction */
+.social-card.expanded {
+  box-shadow:
+    0 14px 28px rgba(255, 127, 17, 0.25),
+    0 10px 10px rgba(0, 0, 0, 0.22);
+}
+
+.social-card.expanded .social-label {
+  opacity: 0;
+  z-index: -3;
+}
+
+.social-card.expanded::before {
+  opacity: 0.5;
+  transform: translateY(-100%);
+}
+
+.social-card.expanded::after {
+  opacity: 0.5;
+  transform: translateY(100%);
+}
+
+/* Active state for tap feedback */
+.social-card:active {
+  transform: scale(0.98);
+}
+
+.social-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ebf3f4;
+  font-family: 'Biryani', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  opacity: 1;
+  transition: opacity 0.25s;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.social-card .social-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33.33%;
+  height: 100%;
+  color: #ebf3f4;
+  text-decoration: none;
+  transition: 0.25s;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* CHANGED: Show links when expanded (click-based) */
+.social-card.expanded .social-link {
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.social-card .social-link svg {
+  transform: scale(1);
+  filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+/* REMOVED: Hover animation on individual links (keep it simple for mobile) */
+.social-card .social-link:active {
+  background-color: #ff7f11;
+  transform: scale(0.9);
+}
+
+/* Optional: Keep subtle animation for desktop users who might still hover */
+@media (hover: hover) and (pointer: fine) {
+  .social-card .social-link:hover {
+    background-color: #ff7f11;
+  }
+
+  .social-card .social-link:hover svg {
+    transform: scale(1.2);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .social-card,
+  .social-card::before,
+  .social-card::after,
+  .social-link {
+    transition-duration: 0.01s !important;
+    animation: none !important;
+  }
+}

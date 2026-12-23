@@ -1,0 +1,61 @@
+.
+|-- angular.json
+|-- package.json
+|-- package-lock.json
+|-- PROJECT_TREE.txt
+|-- public
+|   `-- favicon.ico
+|-- README.md
+|-- server.ts
+|-- src
+|   |-- app
+|   |   |-- admin
+|   |   |   |-- admin-modal
+|   |   |   |-- dosen-detail-admin
+|   |   |   `-- dosen-form
+|   |   |-- app.component.css
+|   |   |-- app.component.html
+|   |   |-- app.component.spec.ts
+|   |   |-- app.component.ts
+|   |   |-- app.config.server.ts
+|   |   |-- app.config.ts
+|   |   |-- app.routes.ts
+|   |   |-- components
+|   |   |   |-- footer
+|   |   |   |-- hero
+|   |   |   |-- home-about
+|   |   |   |-- home-prodi
+|   |   |   |-- navbar
+|   |   |   `-- quick-access
+|   |   |-- guards
+|   |   |   `-- auth.guard.ts
+|   |   |-- pages
+|   |   |   |-- admin-dashboard
+|   |   |   |-- admin-rekap-presensi
+|   |   |   |-- data-dosen
+|   |   |   |-- dosen-dashboard
+|   |   |   |-- dosen-detail
+|   |   |   |-- home
+|   |   |   `-- login
+|   |   |-- pipes
+|   |   |   `-- filter-dosen.pipe.ts
+|   |   `-- services
+|   |       |-- auth.service.ts
+|   |       |-- dosen.service.spec.ts
+|   |       `-- dosen.service.ts
+|   |-- assets
+|   |   |-- default-user.png
+|   |   |-- hero-bg.png
+|   |   |-- images.png
+|   |   |-- Inggrid.jpg
+|   |   `-- logo.png
+|   |-- index.html
+|   |-- main.server.ts
+|   |-- main.ts
+|   `-- styles.css
+|-- tailwind.config.js
+|-- tsconfig.app.json
+|-- tsconfig.json
+`-- tsconfig.spec.json
+
+26 directories, 32 files

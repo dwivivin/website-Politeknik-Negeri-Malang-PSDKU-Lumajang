@@ -1,0 +1,122 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Biryani:wght@400;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .container-custom {
+    @apply w-full mx-auto px-4 md:px-8 lg:px-16;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    max-width: 1440px;
+  }
+}
+
+html {
+  scroll-behavior: auto; /* WAJIB 'auto'. 'smooth' akan bentrok parah dengan Lenis! */
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  @apply bg-[#F0EEE9];
+}
+
+h3 {
+  font-size: 20px;
+}
+
+/* Smooth scrolling global */
+
+[appScrollAnimation] {
+  opacity: 0;
+}
+
+/* Animasi types */
+[appScrollAnimation].animate.fade {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+[appScrollAnimation].animate.slideUp {
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+html.lenis {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Penting jika kamu punya Navbar sticky atau elemen fixed */
+.lenis-smooth [class*='sticky'],
+.lenis-smooth [class*='fixed'] {
+  will-change: transform;
+}
+
+.tiptap-editor .ProseMirror,
+.tiptap-editor .ProseMirror:focus,
+.tiptap-editor .ProseMirror-focused {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tiptap-editor .ProseMirror ul {
+  list-style: disc !important;
+  list-style-position: outside !important;
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+.tiptap-editor .ProseMirror ol {
+  list-style: decimal !important;
+  list-style-position: outside !important;
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+.tiptap-editor .ProseMirror li {
+  display: list-item !important;
+}

@@ -1,0 +1,218 @@
+@if (open) {
+  <div class="fixed inset-0 z-[9999] bg-blue-950/50" (click)="closeModal()">
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header flex justify-between items-center">
+          <div>
+            <h2 class="text-2xl font-['Biryani'] font-bold text-white flex items-center gap-3">
+              <i class="fa-solid fa-users text-[#FF7F11]"></i>
+              @if (status === 'Pending') {
+                Edit Organisasi
+              } @else {
+                Preview Organisasi
+              }
+            </h2>
+            <p class="text-blue-200 text-sm mt-1">
+              @if (status === 'Pending') {
+                Perbarui data organisasi sebelum disetujui.
+              } @else {
+                Data organisasi yang telah disetujui.
+              }
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="closeModal()"
+            class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition-all"
+          >
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          @if (status === 'Pending') {
+            <form (ngSubmit)="submitForm()" class="space-y-8">
+              <div class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                  >Logo Organisasi</label
+                >
+                <div class="flex items-center gap-3">
+                  <input type="file" (change)="onLogoSelected($event)" class="text-sm" />
+                  <span class="text-xs text-slate-400">
+                    {{ selectedLogoName || 'No file selected.' }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Nama Organisasi *</label
+                  >
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.nama"
+                    name="nama"
+                    placeholder="Contoh: BEM"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Ketua *</label>
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.ketua"
+                    name="ketua"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Penanggung Jawab</label
+                  >
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.penanggungJawab"
+                    name="penanggungJawab"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Nama Prodi</label>
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.namaProdi"
+                    name="namaProdi"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                    >Contact Person</label
+                  >
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.contactPerson"
+                    name="contactPerson"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Periode</label>
+                  <input
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                    [(ngModel)]="form.periode"
+                    name="periode"
+                    placeholder="2025/2027"
+                  />
+                </div>
+              </div>
+
+              <div class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"
+                  >Struktur Organisasi (Gambar)</label
+                >
+                <div class="flex items-center gap-3">
+                  <input type="file" (change)="onStructureSelected($event)" class="text-sm" />
+                  <span class="text-xs text-slate-400">
+                    {{ selectedStructName || 'No file selected.' }}
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Status</label>
+                <select
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                  [(ngModel)]="form.status"
+                  name="status"
+                >
+                  <option value="Aktif">Aktif</option>
+                  <option value="Nonaktif">Nonaktif</option>
+                </select>
+              </div>
+
+              <div>
+                <h3 class="text-sm font-bold text-[#051D47] uppercase tracking-wider mb-3 flex items-center gap-2">
+                  <span class="w-1.5 h-6 bg-[#FF7F11] rounded-full"></span>
+                  Deskripsi
+                </h3>
+                <textarea
+                  rows="4"
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#051D47] outline-none"
+                  [(ngModel)]="form.deskripsi"
+                  name="deskripsi"
+                ></textarea>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  (click)="closeModal()"
+                  class="px-6 py-3 rounded-xl border border-gray-300 text-gray-600 font-bold hover:bg-gray-50 transition-all text-sm"
+                >
+                  Tutup
+                </button>
+                <button
+                  type="submit"
+                  class="px-8 py-3 bg-[#051D47] hover:bg-[#0A2656] text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-900/20 transition-all"
+                >
+                  Simpan Perubahan
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="space-y-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="form-label">Nama Organisasi</label>
+                  <input class="form-input" [value]="form.nama" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Ketua</label>
+                  <input class="form-input" [value]="form.ketua" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Penanggung Jawab</label>
+                  <input class="form-input" [value]="form.penanggungJawab" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Nama Prodi</label>
+                  <input class="form-input" [value]="form.namaProdi" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Contact Person</label>
+                  <input class="form-input" [value]="form.contactPerson" readonly />
+                </div>
+                <div>
+                  <label class="form-label">Periode</label>
+                  <input class="form-input" [value]="form.periode" readonly />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="form-label">Status</label>
+                  <input class="form-input" [value]="form.status" readonly />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="form-label">Deskripsi</label>
+                  <textarea class="form-input" rows="4" readonly>{{ form.deskripsi }}</textarea>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="form-label">Logo Organisasi</label>
+                  <input class="form-input" [value]="selectedLogoName || '-'" readonly />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="form-label">Struktur Organisasi</label>
+                  <input class="form-input" [value]="selectedStructName || '-'" readonly />
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex justify-end">
+                <button type="button" (click)="closeModal()" class="btn-secondary">Tutup</button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

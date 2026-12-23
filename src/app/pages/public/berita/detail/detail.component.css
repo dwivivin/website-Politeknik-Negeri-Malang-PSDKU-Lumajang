@@ -1,0 +1,42 @@
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:host ::ng-deep .berita-content p {
+  color: #334155; /* text-slate-700 */
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  text-align: justify;
+  text-justify: inter-word;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+:host ::ng-deep .berita-content p:first-of-type::first-letter {
+  font-size: 3rem; /* text-5xl equivalent */
+  font-weight: 700; /* font-bold */
+  color: #2563eb; /* text-blue-600 */
+  margin-right: 0.75rem; /* mr-3 */
+  float: left; /* float-left */
+  line-height: 1;
+}
+
+:host ::ng-deep .berita-content h1,
+:host ::ng-deep .berita-content h2,
+:host ::ng-deep .berita-content h3 {
+  color: #1e293b; /* text-slate-800 */
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}

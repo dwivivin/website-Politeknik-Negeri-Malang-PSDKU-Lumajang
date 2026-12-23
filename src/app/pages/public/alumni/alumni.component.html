@@ -1,0 +1,336 @@
+<div class="min-h-screen bg-white font-inter">
+  <!-- HERO SECTION WITH HEADER -->
+  <app-hero-section bgText="ALUMNI">
+    <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a href="/" class="hover:text-white transition-colors">Beranda</a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-white">Kemahasiswaan</span>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <a href="/alumni" class="text-[#FF7F11]">Alumni</a>
+          </div>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 hero-title class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Inter tracking-tighter">
+      Kisah <span class="text-[#FF7F11]">Alumni</span>
+    </h1>
+
+    <p hero-description class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light">
+      Kisah sukses lulusan Politeknik Negeri Malang PSDKU Lumajang yang telah berkontribusi dan menciptakan dampak nyata
+      di berbagai sektor industri.
+    </p>
+  </app-hero-section>
+
+  <!-- BENTO GRID STATS SECTION -->
+  <section class="relative z-20 -mt-20 px-4 md:px-8 mb-20">
+    <div class="container mx-auto max-w-7xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Large Featured Box -->
+        <div
+          class="md:col-span-2 bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] p-8 md:p-12 border border-gray-100 relative overflow-hidden group hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] transition-all duration-500"
+        >
+          <div
+            class="absolute top-0 right-0 w-64 h-64 bg-[#FF7F11]/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-110 transition-transform duration-700"
+          ></div>
+          <div class="relative z-10">
+            <div class="flex items-start gap-6 mb-6">
+              <div
+                class="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#FF7F11] to-[#e57310] flex items-center justify-center shadow-lg"
+              >
+                <i class="fa-solid fa-users text-white text-3xl"></i>
+              </div>
+              <div>
+                <div class="text-5xl md:text-6xl font-black text-[#0F2C56] mb-2">{{ alumniList.length }}+</div>
+                <div class="text-gray-500 font-medium">Alumni Tersebar</div>
+              </div>
+            </div>
+            <p class="text-gray-600 leading-relaxed">
+              Lulusan kami kini berkontribusi di berbagai sektor industri, dari teknologi hingga infrastruktur,
+              menciptakan dampak nyata bagi masyarakat dan ekonomi nasional.
+            </p>
+          </div>
+        </div>
+
+        <!-- Industry Distribution -->
+        <div
+          class="bg-[#0F2C56] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] p-8 border border-gray-100 text-white relative overflow-hidden group hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] transition-all duration-500"
+        >
+          <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#FF7F11]/10 to-transparent"></div>
+          <div class="relative z-10">
+            <h3 class="text-lg font-bold mb-6 text-white/80">Sebaran Industri</h3>
+            <div class="space-y-4">
+              <div *ngFor="let ind of getIndustryStats()" class="flex items-center justify-between group/item">
+                <span class="font-medium text-sm uppercase tracking-wider">{{ ind.name }}</span>
+                <div class="flex items-center gap-3">
+                  <div class="h-2 bg-white/10 rounded-full overflow-hidden" [style.width.px]="60">
+                    <div
+                      class="h-full bg-[#FF7F11] rounded-full transition-all duration-1000"
+                      [style.width.%]="(ind.count / alumniList.length) * 100"
+                    ></div>
+                  </div>
+                  <span class="text-2xl font-black text-[#FF7F11] min-w-[2rem] text-right">{{ ind.count }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED ALUMNI SPOTLIGHT -->
+  <section *ngIf="featuredAlumni" class="max-w-8xl mx-auto px-4 md:px-8 lg:px-16 mb-20">
+    <div
+      class="bg-gradient-to-br from-[#0F2C56] to-[#051D47] rounded-3xl p-8 md:p-16 text-white relative overflow-hidden shadow-2xl"
+    >
+      <div class="absolute top-0 right-0 w-96 h-96 bg-[#FF7F11]/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+
+      <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div
+            class="inline-block px-4 py-2 bg-[#FF7F11]/20 rounded-full text-[#FF7F11] text-xs font-black uppercase tracking-widest mb-6 border border-[#FF7F11]/30"
+          >
+            Alumni Spotlight
+          </div>
+          <i class="fa-solid fa-quote-left text-6xl text-white/10 mb-6 block"></i>
+          <p class="text-2xl md:text-4xl font-bold leading-tight mb-8 italic">"{{ featuredAlumni.quote }}"</p>
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-full border-4 border-white/20 overflow-hidden shadow-lg bg-gray-200">
+              <img
+                [src]="getFotoUrl(featuredAlumni.foto)"
+                [alt]="featuredAlumni.nama"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-black uppercase text-white">
+                {{ featuredAlumni.nama }}
+              </h3>
+              <p class="text-[#FF7F11] text-sm font-bold">
+                {{ featuredAlumni.jabatan }} &#64;
+                {{ featuredAlumni.perusahaan }}
+              </p>
+            </div>
+          </div>
+          <p class="text-white/70 leading-relaxed italic border-l-4 border-[#FF7F11]/30 pl-6">
+            {{ featuredAlumni.impactStatement }}
+          </p>
+        </div>
+
+        <div class="hidden md:flex items-center justify-center">
+          <div class="relative">
+            <div
+              class="w-80 h-80 rounded-3xl bg-gradient-to-br from-[#FF7F11]/20 to-white/5 backdrop-blur-sm border border-white/10 flex items-center justify-center"
+            >
+              <img
+                [src]="getFotoUrl(featuredAlumni.foto)"
+                [alt]="featuredAlumni.nama"
+                class="w-72 h-72 rounded-2xl object-cover shadow-2xl"
+              />
+            </div>
+            <div class="absolute -bottom-4 -right-4 bg-[#FF7F11] text-white px-6 py-3 rounded-2xl shadow-lg">
+              <div class="text-3xl font-black">
+                {{ featuredAlumni.tahunLulus }}
+              </div>
+              <div class="text-xs font-bold opacity-80">Lulusan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER SECTION -->
+  <section class="max-w-8xl mx-auto px-4 md:px-8 lg:px-16 mb-16">
+    <div class="flex flex-col items-center">
+      <div class="text-center mb-12 max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47] mb-4 relative inline-block">
+          Kata Mereka
+          <span class="absolute left-1/2 -translate-x-1/2 -bottom-4 w-16 h-1.5 bg-[#FF7F11] rounded-full"></span>
+        </h2>
+        <p class="text-gray-500 text-lg mt-6 leading-relaxed">Simak Pengalaman Sukses Alumni</p>
+      </div>
+
+      <!-- FIXED: CLICK-BASED FILTER CONTAINER - Mobile friendly -->
+      <div
+        class="relative bg-gray-100/80 backdrop-blur-md p-1.5 rounded-full shadow-inner overflow-visible"
+        [ngClass]="{
+          'max-w-[136px]': !isFilterOpen,
+          'max-w-[640px]': isFilterOpen,
+        }"
+        [ngStyle]="{
+          transition: 'max-width 0.7s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease',
+          'box-shadow': isFilterOpen ? '0 8px 32px rgba(15, 44, 86, 0.12)' : '0 4px 12px rgba(0, 0, 0, 0.08)',
+        }"
+        style="min-height: 56px"
+      >
+        <!-- BUTTON CONTAINER - Simplified structure -->
+        <div class="flex items-center gap-4 h-[52px]">
+          <!-- ACTIVE BUTTON - Always in first position, click to toggle -->
+          <button
+            (click)="toggleFilter()"
+            class="flex-shrink-0 rounded-full text-[11px] font-black bg-gradient-to-br from-[#0F2C56] to-[#0a2140] text-white shadow-[0_4px_20px_rgba(15,44,86,0.4)] flex items-center justify-center gap-2.5 whitespace-nowrap overflow-hidden group/active px-9 py-3 h-[52px] cursor-pointer active:scale-95"
+            [ngStyle]="{
+              transition: 'box-shadow 0.3s ease, background 0.3s ease, transform 0.1s ease',
+            }"
+            [attr.aria-label]="
+              'Filter aktif: ' +
+              (selectedIndustri || 'Semua') +
+              '. Klik untuk ' +
+              (isFilterOpen ? 'tutup' : 'buka') +
+              ' filter'
+            "
+            [attr.aria-expanded]="isFilterOpen"
+          >
+            <!-- Pulse indicator -->
+            <div class="relative flex h-2 w-2 flex-shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF7F11] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#FF7F11]"></span>
+            </div>
+
+            <!-- Button text -->
+            <span class="tracking-widest relative z-10">
+              {{ getOptionDisplayText(selectedIndustri) }}
+            </span>
+          </button>
+
+          <!-- OPTION BUTTONS - Only visible when expanded, excludes active option -->
+          <ng-container *ngIf="isFilterOpen">
+            <button
+              *ngFor="let opt of getVisibleOptions(); let i = index"
+              (click)="applyFilter(opt)"
+              class="filter-option-btn relative overflow-hidden flex-shrink-0 flex items-center justify-center px-7 py-2.5 h-[52px] active:scale-95"
+              [ngStyle]="{
+                transition: 'all 0.5s cubic-bezier(0.23, 1, 0.32, 1)',
+                'transition-delay': (i + 1) * 50 + 'ms',
+                opacity: '1',
+                transform: 'translateX(0) scale(1)',
+              }"
+              [attr.aria-label]="'Filter: ' + getOptionDisplayText(opt)"
+            >
+              <span class="relative z-10 tracking-widest">{{ getOptionDisplayText(opt) }}</span>
+            </button>
+          </ng-container>
+        </div>
+
+        <!-- Glow effect when expanded -->
+        <div
+          class="absolute inset-0 rounded-full bg-gradient-to-r from-[#FF7F11]/0 via-[#FF7F11]/5 to-[#FF7F11]/0 pointer-events-none"
+          [ngStyle]="{
+            opacity: isFilterOpen ? '1' : '0',
+            transition: 'opacity 0.5s ease',
+          }"
+        ></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASONRY QUOTES GALLERY -->
+  <section class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pb-32">
+    <div *ngIf="filteredAlumni.length > 0; else emptyState" class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+      <div
+        *ngFor="let a of filteredAlumni; let i = index"
+        [class]="getMasonryCardClass(i)"
+        class="break-inside-avoid bg-white rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 group cursor-pointer"
+      >
+        <!-- Quote Section -->
+        <div class="mb-6">
+          <i class="fa-solid fa-quote-left text-3xl text-[#FF7F11]/20 mb-4 block"></i>
+          <p [class]="getQuoteTextClass(i)" class="font-bold text-[#0F2C56] leading-tight italic mb-4">
+            "{{ a.quote }}"
+          </p>
+        </div>
+
+        <!-- Author Info -->
+        <div class="flex items-start gap-4 pt-4 border-t border-gray-100">
+          <div class="w-12 h-12 rounded-full overflow-hidden shadow-md bg-gray-200 flex-shrink-0">
+            <img [src]="getFotoUrl(a.foto)" [alt]="a.nama" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3
+              class="font-black text-[#0F2C56] uppercase text-sm group-hover:text-[#FF7F11] transition-colors truncate"
+            >
+              {{ a.nama }}
+            </h3>
+            <p class="text-xs text-gray-500 font-medium truncate">
+              {{ a.jabatan }}
+            </p>
+            <p class="text-xs text-[#FF7F11] font-bold truncate">&#64; {{ a.perusahaan }}</p>
+          </div>
+        </div>
+
+        <!-- Impact Statement (for larger cards) -->
+        <div *ngIf="i % 5 === 0 || i % 7 === 0" class="mt-4 pt-4 border-t border-gray-50">
+          <p class="text-xs text-gray-600 leading-relaxed italic">
+            {{ a.impactStatement }}
+          </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-50">
+          <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{{ a.tahunLulus }}</span>
+          <div
+            class="w-6 h-6 rounded-full bg-[#0F2C56]/5 group-hover:bg-[#FF7F11]/10 flex items-center justify-center transition-colors"
+          >
+            <i class="fa-solid fa-sparkles text-[#FF7F11] text-xs"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="text-center py-32 border-2 border-dashed border-gray-200 rounded-3xl bg-gray-50">
+        <div class="w-20 h-20 rounded-full bg-[#FF7F11]/10 flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-filter text-3xl text-[#FF7F11]/50"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">Kisah belum ditemukan</h3>
+        <p class="text-gray-400 mb-8">Belum ada profil alumni untuk kriteria ini.</p>
+        <button
+          (click)="selectedIndustri = ''; applyFilter()"
+          class="px-8 py-4 bg-[#0F2C56] text-white rounded-full font-bold hover:bg-[#051D47] transition-all shadow-lg"
+        >
+          Tampilkan Semua Alumni
+        </button>
+      </div>
+    </ng-template>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="relative bg-gradient-to-br from-[#0F2C56] to-[#051D47] py-24 px-4 text-center overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-10">
+      <div class="absolute top-20 left-10 w-64 h-64 bg-[#FF7F11] rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto relative z-10">
+      <div
+        class="inline-block px-5 py-2 bg-[#FF7F11]/20 rounded-full text-[#FF7F11] text-xs font-black uppercase tracking-widest mb-6 border border-[#FF7F11]/30"
+      >
+        Bergabunglah dengan kami
+      </div>
+      <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 font-Biryani">Anda Seorang Alumni?</h2>
+      <p class="text-white/70 text-lg mb-10 leading-relaxed">
+        Bagikan kisah perjalanan karier Anda dan jadilah inspirasi bagi mahasiswa aktif Polinema PSDKU Lumajang. Setiap
+        cerita Anda adalah motivasi bagi generasi selanjutnya.
+      </p>
+      <a
+        href="#"
+        class="inline-block px-10 py-5 bg-[#FF7F11] text-white font-bold rounded-full shadow-2xl hover:bg-[#e57310] hover:scale-105 transition-all duration-300"
+      >
+        <i class="fa-solid fa-paper-plane mr-2"></i>
+        Kirimkan Profil Anda
+      </a>
+    </div>
+  </section>
+</div>

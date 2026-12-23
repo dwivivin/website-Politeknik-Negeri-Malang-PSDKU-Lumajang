@@ -1,0 +1,879 @@
+prodi-detail.component.html
+<ng-container *ngIf="prodi">
+  <section
+    class="relative h-[70vh] min-h-[600px] flex items-center overflow-hidden"
+  >
+    <img
+      [src]="prodi.image"
+      [alt]="prodi.name"
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-[#051D47] via-[#051D47]/90 to-transparent"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-[#051D47] via-transparent to-transparent"
+    ></div>
+
+    <div
+      class="absolute inset-0 opacity-[0.05]"
+      style="
+        background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px);
+        background-size: 32px 32px;
+      "
+    ></div>
+
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 relative z-10 pt-20">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FF7F11]/10 backdrop-blur-md border border-[#FF7F11]/30 rounded-full"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#FF7F11]"></span>
+            <span
+              class="text-[#FF7F11] text-xs md:text-sm font-bold uppercase tracking-wider"
+              >Program Studi Unggulan</span
+            >
+          </div>
+
+          <div
+            *ngIf="prodi.akreditasi"
+            class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-500/20 backdrop-blur-md border border-blue-400/30 rounded-full"
+          >
+            <i class="fa-solid fa-certificate text-blue-300 text-xs"></i>
+            <span class="text-blue-100 text-xs md:text-sm font-semibold"
+              >Akreditasi: {{ prodi.akreditasi }}</span
+            >
+          </div>
+        </div>
+
+        <h1
+          class="text-4xl md:text-6xl lg:text-7xl font-['Biryani'] font-bold text-[#EBF3F4] leading-tight drop-shadow-lg mb-4"
+        >
+          {{ prodi.fullName }}
+        </h1>
+
+        <p
+          class="text-xl md:text-2xl text-slate-300 font-light mb-8 flex items-center gap-2"
+        >
+          <span
+            class="bg-[#FF7F11] text-white text-sm px-3 py-1 rounded font-bold"
+            >Gelar</span
+          >
+          {{ prodi.gelar }}
+        </p>
+
+        <div class="w-24 h-1.5 bg-[#FF7F11] rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative z-20 -mt-24 pb-12 md:pb-16 px-4 md:px-0">
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-6xl">
+      <div
+        class="bg-white/95 backdrop-blur-xl rounded-2xl p-8 md:p-12 shadow-2xl border border-white/20 relative overflow-hidden group hover:bg-white transition-colors duration-500"
+      >
+        <div
+          class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#FF7F11] via-orange-400 to-transparent"
+        ></div>
+        <div class="flex flex-col md:flex-row gap-8 items-start">
+          <div class="shrink-0 hidden md:block">
+            <div
+              class="w-16 h-16 rounded-2xl bg-[#051D47]/5 flex items-center justify-center text-[#051D47] text-3xl"
+            >
+              <i class="fa-solid fa-quote-left"></i>
+            </div>
+          </div>
+          <p
+            class="text-slate-600 text-lg md:text-xl leading-relaxed text-left font-medium"
+          >
+            {{ prodi.description }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-slate-50">
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-6xl">
+      <div class="text-center mb-12">
+        <h2
+          class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47] mb-4"
+        >
+          Kenapa Memilih <span class="text-[#FF7F11]">Kami?</span>
+        </h2>
+        <p class="text-slate-500">
+          Kombinasi kurikulum modern dan fasilitas penunjang terbaik.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+          <h3
+            class="flex items-center gap-3 text-xl font-bold text-[#051D47] mb-6"
+          >
+            <i class="fa-solid fa-book-open text-[#FF7F11]"></i> Mata Kuliah
+            Unggulan
+          </h3>
+          <div class="grid grid-cols-1 gap-3">
+            <div
+              *ngFor="let mk of prodi.matkulUnggulan"
+              class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100"
+            >
+              <div
+                class="w-8 h-8 rounded-full bg-[#051D47] flex items-center justify-center text-white text-xs"
+              >
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <span class="text-slate-700 font-medium">{{ mk }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+          <h3
+            class="flex items-center gap-3 text-xl font-bold text-[#051D47] mb-6"
+          >
+            <i class="fa-solid fa-microchip text-[#FF7F11]"></i> Fasilitas
+            Pendukung
+          </h3>
+          <ul class="space-y-4">
+            <li
+              *ngFor="let fas of prodi.fasilitas"
+              class="flex items-start gap-3"
+            >
+              <span class="mt-1 text-[#FF7F11]"
+                ><i class="fa-solid fa-circle-check"></i
+              ></span>
+              <span class="text-slate-600">{{ fas }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24">
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-6xl">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+        <div
+          class="bg-white rounded-3xl p-8 md:p-10 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300"
+        >
+          <div class="flex items-center gap-4 mb-8">
+            <div
+              class="w-14 h-14 rounded-2xl bg-[#051D47] flex items-center justify-center text-white text-xl shadow-lg"
+            >
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h2
+              class="text-2xl md:text-3xl font-['Biryani'] font-bold text-[#FF7F11]"
+            >
+              Kompetensi
+            </h2>
+          </div>
+          <ul class="space-y-4">
+            <li
+              *ngFor="let item of prodi.kompetensi; let i = index"
+              class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 hover:bg-blue-50 transition-colors group"
+            >
+              <span
+                class="w-8 h-8 shrink-0 rounded-lg bg-[#051D47] text-white flex items-center justify-center font-bold text-sm shadow group-hover:bg-[#FF7F11] transition-colors"
+              >
+                {{ i + 1 }}
+              </span>
+              <p class="text-gray-700 leading-relaxed pt-1">{{ item }}</p>
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="bg-white rounded-3xl p-8 md:p-10 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300"
+        >
+          <div class="flex items-center gap-4 mb-8">
+            <div
+              class="w-14 h-14 rounded-2xl bg-[#FF7F11] flex items-center justify-center text-white text-xl shadow-lg"
+            >
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h2
+              class="text-2xl md:text-3xl font-['Biryani'] font-bold text-[#051D47]"
+            >
+              Profil Lulusan
+            </h2>
+          </div>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            Lulusan {{ prodi.fullName }} siap berkarir sebagai:
+          </p>
+          <ul class="space-y-3">
+            <li
+              *ngFor="let item of prodi.profil"
+              class="flex items-center gap-3 p-3 rounded-xl hover:bg-orange-50 transition-colors group"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-[#FF7F11] group-hover:scale-150 transition-transform"
+              ></span>
+              <p class="text-gray-700 font-medium">{{ item }}</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 md:pb-24">
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-6xl">
+      <div
+        class="bg-gradient-to-br from-[#051D47] to-[#0A2656] rounded-3xl p-8 md:p-12 relative overflow-hidden"
+      >
+        <div
+          class="absolute top-0 right-0 w-96 h-96 bg-[#FF7F11]/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"
+        ></div>
+        <div class="relative z-10">
+          <div class="flex items-center gap-4 mb-6">
+            <div
+              class="w-14 h-14 rounded-2xl bg-[#FF7F11] flex items-center justify-center text-white text-xl shadow-lg"
+            >
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <h2
+              class="text-2xl md:text-3xl font-['Biryani'] font-bold text-[#FF7F11]"
+            >
+              Peluang Karir
+            </h2>
+          </div>
+          <p class="text-white/90 text-lg leading-relaxed max-w-4xl">
+            {{ prodi.peluangKerja }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-6xl">
+      <h2
+        class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47] mb-12 text-center"
+      >
+        Kata <span class="text-[#FF7F11]">Alumni</span>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          *ngFor="let test of prodi.testimoni"
+          class="bg-slate-50 p-8 rounded-3xl border border-slate-100 relative flex flex-col h-full"
+        >
+          <i
+            class="fa-solid fa-quote-right absolute top-8 right-8 text-4xl text-slate-200"
+          ></i>
+          <p
+            class="text-slate-600 italic mb-6 relative z-10 flex-grow min-h-[100px]"
+          >
+            "{{ test.pesan }}"
+          </p>
+          <div class="flex items-center gap-4 mt-auto">
+            <div
+              class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#FF7F11] flex-shrink-0"
+            >
+              <img [src]="test.foto" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex-grow min-w-0">
+              <h4 class="font-bold text-[#051D47] truncate">{{ test.nama }}</h4>
+              <p class="text-xs text-[#FF7F11] font-bold truncate">
+                {{ test.pekerjaan }}
+              </p>
+              <p class="text-xs text-slate-400">Angkatan {{ test.angkatan }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24 bg-slate-50">
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-6xl">
+      <div class="max-w-2xl mx-auto text-center mb-12 md:mb-16">
+        <h2
+          class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47] mb-4"
+        >
+          Dosen <span class="text-[#FF7F11]">Pengajar</span>
+        </h2>
+        <p class="text-slate-500 text-lg leading-relaxed">
+          Diperkuat oleh tim akademisi profesional dan berpengalaman.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div
+          *ngFor="let dosen of prodi.dosen"
+          class="bg-white rounded-2xl shadow-lg overflow-hidden group text-center transform hover:-translate-y-2 transition-transform duration-300 border border-slate-100"
+        >
+          <div class="relative h-48">
+            <img
+              [src]="dosen.foto"
+              [alt]="dosen.nama"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#051D47]/80 to-transparent"
+            ></div>
+          </div>
+          <div class="p-6 relative -mt-8">
+            <div
+              class="w-16 h-16 bg-white rounded-full mx-auto flex items-center justify-center text-[#FF7F11] text-xl shadow-md mb-3"
+            >
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">{{ dosen.nama }}</h3>
+            <p class="text-[#FF7F11] font-medium text-sm">
+              {{ dosen.keahlian }}
+            </p>
+          </div>
+          <button
+          class="px-6 py-2.5 font-inter text-white font-bold bg-[#FF7F11] hover:bg-[#e57310] rounded-lg transition-all duration-300 mt-2 shadow-lg hover:shadow-orange-500/20 hover:-translate-y-1 text-sm md:text-base">
+          See Other
+        </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container mx-auto px-4 md:px-8 lg:px-16 max-w-6xl">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-8">
+        <div>
+          <h2
+            class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47] mb-2"
+          >
+            Galeri <span class="text-[#FF7F11]">Kegiatan</span>
+          </h2>
+          <p class="text-slate-500">Suasana pembelajaran dan praktikum.</p>
+        </div>
+        <div class="flex gap-2 mt-4 md:mt-0">
+          <button
+            (click)="prevSlide()"
+            class="w-10 h-10 rounded-full border border-[#051D47] text-[#051D47] hover:bg-[#051D47] hover:text-white transition-colors flex items-center justify-center"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button
+            (click)="nextSlide()"
+            class="w-10 h-10 rounded-full bg-[#051D47] text-white hover:bg-[#0A2656] transition-colors flex items-center justify-center"
+          >
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div
+        *ngIf="prodi && prodi.galeri.length > 0"
+        class="slider-container rounded-3xl overflow-hidden shadow-2xl"
+        [class.fullscreen]="isSliderFullScreen"
+      >
+        <div class="slider-wrapper">
+          <div class="slider-track" #sliderTrack>
+            <div *ngFor="let item of displayGaleri" class="slide relative">
+              <img
+                [src]="item.image"
+                [alt]="item.title"
+                (click)="toggleSliderFullScreen()"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-8 pt-24 text-white"
+              >
+                <h3 class="text-xl font-bold mb-2">{{ item.title }}</h3>
+                <p class="text-sm opacity-90 line-clamp-2">
+                  {{ item.description }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          *ngIf="isSliderFullScreen"
+          (click)="toggleSliderFullScreen()"
+          class="slider-close"
+        >
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="py-20 bg-gradient-to-r from-[#051D47] via-[#0A2656] to-[#051D47] relative overflow-hidden"
+  >
+    <div
+      class="absolute inset-0 opacity-10"
+      style="
+        background-image: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 35px,
+          rgba(255, 255, 255, 0.1) 35px,
+          rgba(255, 255, 255, 0.1) 70px
+        );
+      "
+    ></div>
+
+    <div class="max-w-5xl mx-auto px-4 md:px-8 text-center relative z-10">
+      <h2
+        class="text-3xl md:text-4xl font-['Biryani'] font-bold text-white mb-6">
+      
+         Siap Bergabung dengan {{ prodi.name }}?
+      </h2>
+
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a
+          routerLink="/pmb"
+          class="px-8 py-4 bg-[#FF7F11] text-white font-bold rounded-xl hover:bg-[#e57310] transition-all shadow-lg hover:shadow-orange-500/30 hover:scale-105 flex items-center gap-3"
+        >
+          <i class="fa-solid fa-rocket"></i>
+          <span>Daftar Sekarang</span>
+        </a>
+
+        <a
+          routerLink="/prodi-page"
+          class="px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 font-bold rounded-xl hover:bg-white hover:text-[#051D47] transition-all flex items-center gap-3"
+        >
+          <i class="fa-solid fa-phone"></i>
+          <span>kembali</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</ng-container>
+
+<ng-container *ngIf="!prodi"> </ng-container>
+
+prodi-detail.component.ts
+import {
+  Component,
+  OnInit,
+  ViewChild,
+  ElementRef,
+  AfterViewInit,
+  OnDestroy,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, RouterModule, RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
+
+// Interface
+interface ProdiData {
+    id: string;
+    name: string;
+    fullName: string;
+    description: string;
+    image: string;
+    akreditasi: string;
+    gelar: string;
+    fasilitas: string[];
+    matkulUnggulan: string[];
+    testimoni: { nama: string, angkatan: string, pesan: string, pekerjaan: string, foto: string }[]; 
+    kompetensi: string[];
+    profil: string[];
+    peluangKerja: string;
+    dosen: { nama: string, foto: string, keahlian: string }[];
+    galeri: { image: string, title: string, description: string }[];
+}
+
+@Component({
+  selector: 'app-prodi-detail',
+  standalone: true,
+  imports: [CommonModule, RouterModule, RouterLink],
+  templateUrl: './prodi-detail.component.html',
+  styleUrls: ['./prodi-detail.component.css'],
+})
+export class ProdiDetailComponent implements OnInit, AfterViewInit, OnDestroy {
+    prodi: ProdiData | null = null;
+    currentSlide: number = 0;
+    isSliderFullScreen: boolean = false;
+    displayGaleri: any[] = [];
+    
+    @ViewChild('sliderTrack') sliderTrack!: ElementRef<HTMLElement>;
+    private scrollListener!: () => void;
+    private debounceTimer: any;
+    private routeSubscription!: Subscription; // ← TAMBAHAN INI
+
+    // Data Prodi Lengkap
+    private prodiList: ProdiData[] = [
+        // ============= TEKNOLOGI INFORMASI =============
+        {
+            id: 'teknologi-informasi',
+            name: 'Teknologi Informasi',
+            fullName: 'D-III Teknologi Informasi',
+            description: 'Program studi D-III Teknologi Informasi dirancang khusus guna menghasilkan tenaga ahli yang kompeten dalam pengembangan perangkat lunak, manajemen basis data, dan infrastruktur IT modern.',
+            image: 'assets/images/TI/TI.png',
+            
+            akreditasi: 'Baik',
+            gelar: 'A.Md.Kom.',
+            fasilitas: [
+                'Lab Komputer Spesifikasi Tinggi (i7/Ryzen 7)',
+                'Lab Jaringan & CISCO Academy',
+                'Studio Multimedia & Kreatif',
+                'Co-Working Space Mahasiswa'
+            ],
+            matkulUnggulan: [
+                'Fullstack Web Development',
+                'Mobile Programming (Flutter/Kotlin)',
+                'Artificial Intelligence Basic',
+                'Cloud Computing'
+            ],
+            testimoni: [
+                {
+                    nama: 'Rafly Dioniswara Pramono Ganteng Sak Lumajang, A.Md.Kom.',
+                    angkatan: '2019',
+                    pekerjaan: 'Senior Frontend Dev di Tokopedia',
+                    pesan: 'Tergolong kampus baru di Lumajang, tetapi kualitas SDM pendidik dan Sarpras sangat memadai',
+                    foto: 'assets/ulasan/rafli-afis.jpeg'
+                },
+                {
+                    nama: 'Siti Aminah',
+                    angkatan: '2020',
+                    pekerjaan: 'System Analyst di Bank Mandiri',
+                    pesan: 'Dosen-dosennya praktisi yang asik diajak diskusi, bukan cuma teori tapi praktek langsung studi kasus nyata.',
+                    foto: 'assets/default-user.png'
+                }
+            ],
+            
+            kompetensi: [
+                'Mampu merancang aplikasi berbasis web dan mobile enterprise',
+                'Menguasai administrasi server dan keamanan jaringan',
+                'Analisis basis data skala besar (Big Data)',
+                'Problem solving menggunakan algoritma efisien'
+            ],
+            profil: [
+                'Fullstack Developer',
+                'DevOps Engineer',
+                'Database Administrator',
+                'IT Consultant',
+                'System Analyst'
+            ],
+            peluangKerja: 'Lulusan kami menjadi incaran unicorn teknologi, BUMN perbankan, hingga startup global. Tingkat serapan lulusan mencapai 95% dalam waktu kurang dari 3 bulan setelah wisuda.',
+            dosen: [
+                { nama: 'Dr. John Doe', foto: 'assets/default-user.png', keahlian: 'Software Engineering' },
+                { nama: 'Jane Smith, M.Kom.', foto: 'assets/default-user.png', keahlian: 'Data Science' },
+                { nama: 'Peter Jones, S.Kom.', foto: 'assets/default-user.png', keahlian: 'Cyber Security' }
+            ],
+            galeri: [
+                { image: 'assets/hero-bg.png', title: 'Workshop Web Development', description: 'Pelatihan intensif teknologi MERN Stack.' },
+                { image: 'assets/hero-bg.png', title: 'Kunjungan Industri', description: 'Visit ke kantor Google Indonesia.' }
+            ]
+        },
+
+        // ============= TEKNIK SIPIL =============
+        {
+            id: 'teknik-sipil',
+            name: 'Teknik Sipil',
+            fullName: 'D-III Teknik Sipil',
+            description: 'Program studi D-III Teknik Sipil menghasilkan tenaga ahli madya yang profesional dalam bidang konstruksi bangunan, jalan, jembatan, dan infrastruktur modern dengan standar keselamatan tinggi.',
+            image: 'assets/images/SIPIL/SIPIL.png',
+
+            akreditasi: 'Baik',
+            gelar: 'A.Md.T.',
+            fasilitas: [
+                'Lab Struktur & Material Konstruksi',
+                'Lab Mekanika Tanah & Geoteknik',
+                'Lab Survey & Pemetaan Digital',
+                'Workshop Praktik Lapangan'
+            ],
+            matkulUnggulan: [
+                'Rekayasa Jalan Raya',
+                'Manajemen Konstruksi & RAB',
+                'Struktur Beton & Baja',
+                'Analisis Hidrologi'
+            ],
+            testimoni: [
+                {
+                    nama: 'Agus Firmansyah',
+                    angkatan: '2018',
+                    pekerjaan: 'Site Engineer di PT Waskita Karya',
+                    pesan: 'Praktikum langsung di proyek nyata membuat saya lebih percaya diri saat terjun ke lapangan. Ilmu yang diajarkan sangat aplikatif.',
+                    foto: 'assets/default-user.png'
+                },
+                {
+                    nama: 'Dewi Kartika',
+                    angkatan: '2019',
+                    pekerjaan: 'Quantity Surveyor di PT Adhi Karya',
+                    pesan: 'Dosen-dosen berpengalaman di proyek besar nasional, sharing ilmunya sangat membantu untuk memahami dunia konstruksi yang sesungguhnya.',
+                    foto: 'assets/default-user.png'
+                }
+            ],
+            
+            kompetensi: [
+                'Merencanakan dan menganalisis struktur bangunan gedung',
+                'Menghitung volume dan RAB proyek konstruksi',
+                'Melakukan survey dan pemetaan lahan',
+                'Mengawasi pelaksanaan proyek konstruksi di lapangan'
+            ],
+            profil: [
+                'Site Engineer',
+                'Quantity Surveyor',
+                'Drafter & Estimator',
+                'Supervisor Lapangan',
+                'Quality Control Inspector'
+            ],
+            peluangKerja: 'Lulusan terserap di kontraktor BUMN seperti Waskita, Adhi Karya, Wijaya Karya, konsultan perencana, developer properti, dan instansi pemerintah. Tingkat kebutuhan tenaga sipil terus meningkat seiring pembangunan infrastruktur nasional.',
+            dosen: [
+                { nama: 'Ir. Budi Santoso, M.T.', foto: 'assets/default-user.png', keahlian: 'Struktur Beton' },
+                { nama: 'Dr. Eng. Yuni Rahmawati', foto: 'assets/default-user.png', keahlian: 'Geoteknik' },
+                { nama: 'Ahmad Fauzi, S.T., M.T.', foto: 'assets/default-user.png', keahlian: 'Manajemen Konstruksi' }
+            ],
+            galeri: [
+                { image: 'assets/hero-bg.png', title: 'Praktikum Lab Struktur', description: 'Pengujian kekuatan beton dan baja.' },
+                { image: 'assets/hero-bg.png', title: 'Kunjungan Proyek Tol', description: 'Studi lapangan ke proyek jalan tol Trans Jawa.' }
+            ]
+        },
+
+        // ============= AKUNTANSI =============
+        {
+            id: 'akuntansi',
+            name: 'Akuntansi',
+            fullName: 'D-III Akuntansi',
+            description: 'Program studi D-III Akuntansi mencetak ahli madya akuntansi yang mahir dalam penyusunan laporan keuangan, perpajakan, audit, dan sistem informasi akuntansi sesuai standar nasional dan internasional.',
+            image: 'assets/images/AK/AK.png',
+
+            akreditasi: 'Baik',
+            gelar: 'A.Md.Ak.',
+            fasilitas: [
+                'Lab Akuntansi Komputerisasi',
+                'Lab Perpajakan & Audit',
+                'Software Akuntansi (MYOB, Accurate, SAP)',
+                'Ruang Simulasi Kantor Akuntan Publik'
+            ],
+            matkulUnggulan: [
+                'Akuntansi Keuangan Menengah',
+                'Perpajakan Indonesia',
+                'Audit & Pemeriksaan Akuntansi',
+                'Sistem Informasi Akuntansi'
+            ],
+            testimoni: [
+                {
+                    nama: 'Rina Wulandari',
+                    angkatan: '2019',
+                    pekerjaan: 'Staff Accounting di PT Unilever Indonesia',
+                    pesan: 'Materi perpajakan dan akuntansi keuangan yang detail sangat membantu saya cepat beradaptasi di perusahaan multinasional.',
+                    foto: 'assets/default-user.png'
+                },
+                {
+                    nama: 'Eko Prasetyo',
+                    angkatan: '2020',
+                    pekerjaan: 'Tax Consultant di KAP Ernst & Young',
+                    pesan: 'Praktik menggunakan software akuntansi profesional sejak kuliah membuat saya siap kerja tanpa perlu training lama.',
+                    foto: 'assets/default-user.png'
+                }
+            ],
+            
+            kompetensi: [
+                'Menyusun laporan keuangan sesuai PSAK dan IFRS',
+                'Menghitung dan melaporkan pajak perusahaan (PPh, PPN)',
+                'Melakukan audit internal dan pemeriksaan keuangan',
+                'Mengoperasikan software akuntansi enterprise'
+            ],
+            profil: [
+                'Staff Accounting',
+                'Tax Consultant',
+                'Internal Auditor',
+                'Finance Officer',
+                'Budget Analyst'
+            ],
+            peluangKerja: 'Alumni bekerja di perusahaan multinasional (Unilever, Nestle, Toyota), perbankan (BCA, Mandiri, BRI), Kantor Akuntan Publik Big Four, konsultan pajak, dan BUMN. Kebutuhan akuntan profesional terus tinggi di semua sektor industri.',
+            dosen: [
+                { nama: 'Dr. Sri Handayani, M.Ak.', foto: 'assets/default-user.png', keahlian: 'Akuntansi Keuangan' },
+                { nama: 'Drs. Bambang Suharto, M.Si.', foto: 'assets/default-user.png', keahlian: 'Perpajakan' },
+                { nama: 'Fitria Rahmawati, S.E., M.Ak.', foto: 'assets/default-user.png', keahlian: 'Audit & Assurance' }
+            ],
+            galeri: [
+                { image: 'assets/hero-bg.png', title: 'Workshop Pajak', description: 'Pelatihan pengisian SPT dan e-Filing.' },
+                { image: 'assets/hero-bg.png', title: 'Kunjungan ke KAP', description: 'Studi banding ke Kantor Akuntan Publik Deloitte.' }
+            ]
+        },
+
+        // ============= TEKNIK REKAYASA OTOMOTIF =============
+        {
+            id: 'teknik-rekayasa-otomotif',
+            name: 'Teknik Rekayasa Otomotif',
+            fullName: 'D-IV Teknik Rekayasa Otomotif',
+            description: 'Program studi D-IV Teknik Rekayasa Otomotif menghasilkan sarjana terapan yang ahli dalam desain, perawatan, dan inovasi teknologi kendaraan modern termasuk electric vehicle dan autonomous driving.',
+            image: 'assets/images/TRO/TRO.png',
+
+            akreditasi: 'Baik',
+            gelar: 'S.Tr.Ot.',
+            fasilitas: [
+                'Lab Mesin & Powertrain',
+                'Lab Chasis & Sistem Rem',
+                'Lab Electric Vehicle (EV)',
+                'Bengkel Otomotif Lengkap',
+                'Dyno Test & Engine Analyzer'
+            ],
+            matkulUnggulan: [
+                'Teknologi Mesin Injeksi & Turbo',
+                'Sistem Kontrol Elektronik Kendaraan',
+                'Electric & Hybrid Vehicle Technology',
+                'Automotive Design & CAD'
+            ],
+            testimoni: [
+                {
+                    nama: 'Rafli Afis',
+                    angkatan: '2018',
+                    pekerjaan: 'Product Engineer di PT Astra Honda Motor',
+                    pesan: 'Kurikulum yang up-to-date dengan teknologi terkini seperti EV dan sistem injeksi membuat saya siap berkompetisi di industri otomotif global.',
+                    foto: 'assets/default-user.png'
+                },
+                {
+                    nama: 'Fajar Maulana',
+                    angkatan: '2019',
+                    pekerjaan: 'Service Manager di Auto2000',
+                    pesan: 'Praktikum langsung dengan kendaraan asli dan alat diagnostik modern sangat membantu saat bekerja di dealer resmi.',
+                    foto: 'assets/default-user.png'
+                }
+            ],
+            
+            kompetensi: [
+                'Mendesain dan menganalisis sistem mesin kendaraan',
+                'Melakukan diagnosis kerusakan dengan teknologi scanner',
+                'Merawat dan memperbaiki electric vehicle',
+                'Merancang modifikasi performa kendaraan'
+            ],
+            profil: [
+                'Automotive Engineer',
+                'Service Manager',
+                'Product Development Specialist',
+                'Quality Control Inspector',
+                'Workshop Supervisor'
+            ],
+            peluangKerja: 'Lulusan diserap oleh industri otomotif nasional dan multinasional seperti Astra, Toyota, Honda, Suzuki, Hyundai, serta bengkel resmi, konsultan otomotif, dan startup teknologi transportasi. Peluang karir terbuka lebar seiring booming kendaraan listrik dan teknologi ramah lingkungan.',
+            dosen: [
+                { nama: 'Dr. Ir. Hendra Wijaya, M.T.', foto: 'assets/default-user.png', keahlian: 'Powertrain Engineering' },
+                { nama: 'Andi Prasetyo, S.T., M.Eng.', foto: 'assets/default-user.png', keahlian: 'Electric Vehicle' },
+                { nama: 'Drs. Gunawan, M.T.', foto: 'assets/default-user.png', keahlian: 'Automotive Electronics' }
+            ],
+            galeri: [
+                { image: 'assets/hero-bg.png', title: 'Test Drive EV', description: 'Uji coba mobil listrik di sirkuit.' },
+                { image: 'assets/hero-bg.png', title: 'Kunjungan Pabrik', description: 'Factory visit ke pabrik Toyota Karawang.' }
+            ]
+        }
+    ];
+
+    constructor(private route: ActivatedRoute) {}
+
+    // ✅ SOLUSI UTAMA: Subscribe ke params changes
+    ngOnInit(): void {
+        // Subscribe ke perubahan parameter route
+        this.routeSubscription = this.route.params.subscribe(params => {
+            const prodiId = params['id'];
+            console.log('Loading prodi:', prodiId); // Debug log
+            
+            if (prodiId) {
+                this.loadProdiData(prodiId);
+            }
+        });
+    }
+
+    // ✅ METHOD BARU: Extract logic load data ke function terpisah
+    private loadProdiData(prodiId: string): void {
+        this.prodi = this.prodiList.find(p => p.id === prodiId) || null;
+        
+        if (this.prodi) {
+            console.log('Prodi loaded:', this.prodi.name);
+            
+            // Reset slider
+            this.currentSlide = 0;
+            this.setupSlider();
+            
+            // Scroll ke atas halaman
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            console.error('Prodi not found:', prodiId);
+        }
+    }
+
+    private setupSlider(): void {
+       if (!this.prodi || !this.prodi.galeri || this.prodi.galeri.length === 0) {
+           this.displayGaleri = [];
+           return;
+       }
+       const galeri = this.prodi.galeri;
+       if (galeri.length > 1) {
+           const first = galeri[0];
+           const last = galeri[galeri.length - 1];
+           this.displayGaleri = [last, ...galeri, first];
+       } else {
+           this.displayGaleri = [...galeri];
+       }
+       this.currentSlide = 0;
+   }
+
+   ngAfterViewInit(): void {
+       setTimeout(() => {
+           if (this.sliderTrack && this.prodi && this.prodi.galeri.length > 1) {
+               const track = this.sliderTrack.nativeElement;
+               const slideWidth = track.firstElementChild ? track.firstElementChild.clientWidth : 0;
+               track.scrollTo({ left: slideWidth, behavior: 'auto' });
+
+               this.scrollListener = () => {
+                   clearTimeout(this.debounceTimer);
+                   this.debounceTimer = setTimeout(() => this.updateCurrentSlideOnScroll(), 150);
+               };
+               this.sliderTrack.nativeElement.addEventListener('scroll', this.scrollListener);
+           }
+       }, 0);
+   }
+
+   // ✅ PENTING: Unsubscribe saat component destroy
+   ngOnDestroy(): void {
+       if (this.routeSubscription) {
+           this.routeSubscription.unsubscribe();
+       }
+       if (this.sliderTrack && this.scrollListener) {
+           this.sliderTrack.nativeElement.removeEventListener('scroll', this.scrollListener);
+       }
+   }
+
+   private updateCurrentSlideOnScroll(): void {
+       if (!this.prodi || !this.sliderTrack || this.prodi.galeri.length <= 1) return;
+       const track = this.sliderTrack.nativeElement;
+       const slideWidth = track.firstElementChild ? track.firstElementChild.clientWidth : 0;
+       if (slideWidth === 0) return;
+       const currentIndex = Math.round(track.scrollLeft / slideWidth);
+
+       if (currentIndex === this.displayGaleri.length - 1) {
+           track.scrollTo({ left: slideWidth, behavior: 'auto' });
+           this.currentSlide = 0;
+           return;
+       }
+       if (currentIndex === 0) {
+           const realLastLeft = (this.displayGaleri.length - 2) * slideWidth;
+           track.scrollTo({ left: realLastLeft, behavior: 'auto' });
+           this.currentSlide = this.prodi.galeri.length - 1;
+           return;
+       }
+       this.currentSlide = currentIndex - 1;
+   }
+
+   nextSlide(): void {
+       if (!this.sliderTrack) return;
+       const track = this.sliderTrack.nativeElement;
+       const slideWidth = track.firstElementChild ? track.firstElementChild.clientWidth : 0;
+       track.scrollBy({ left: slideWidth, behavior: 'smooth' });
+   }
+
+   prevSlide(): void {
+       if (!this.sliderTrack) return;
+       const track = this.sliderTrack.nativeElement;
+       const slideWidth = track.firstElementChild ? track.firstElementChild.clientWidth : 0;
+       track.scrollBy({ left: -slideWidth, behavior: 'smooth' });
+   }
+
+   onDotClick(index: number): void {
+       if (!this.sliderTrack) return;
+       const track = this.sliderTrack.nativeElement;
+       const slideWidth = track.firstElementChild ? track.firstElementChild.clientWidth : 0;
+       track.scrollTo({ left: (index + 1) * slideWidth, behavior: 'smooth' });
+   }
+
+   toggleSliderFullScreen(): void {
+       this.isSliderFullScreen = !this.isSliderFullScreen;
+   }
+}

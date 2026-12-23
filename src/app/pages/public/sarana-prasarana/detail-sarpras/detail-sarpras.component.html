@@ -1,0 +1,166 @@
+<div class="min-h-screen bg-white font-inter relative">
+  <app-hero-section bgText="SARPRAS">
+    <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a routerLink="/" class="hover:text-white transition-colors">Beranda</a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-white">Profil Kampus</span>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <a routerLink="/sarana-prasarana" class="hover:text-white transition-colors">Sarana dan Prasarana</a>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-[#FF7F11]">Detail Fasilitas</span>
+          </div>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 hero-title class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Biryani tracking-tighter">
+      Detail <span class="text-[#FF7F11]">Fasilitas</span>
+    </h1>
+
+    <p hero-description class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light">
+      Informasi lengkap mengenai fasilitas yang tersedia di PSDKU Lumajang.
+    </p>
+  </app-hero-section>
+
+  <section class="relative z-20 -mt-20 px-4 md:px-8 pb-20">
+    <div
+      class="bg-gray-50 rounded-t-[3rem] pt-12 pb-8 -mx-4 md:-mx-8 px-4 md:px-8 border-t border-white/20 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]"
+    >
+      <div class="max-w-7xl mx-auto">
+        <button
+          type="button"
+          (click)="kembali()"
+          class="inline-flex items-center gap-2 px-5 py-2 mb-8 rounded-full border border-[#051D47] text-[#051D47] text-sm font-semibold bg-white hover:bg-[#051D47] hover:text-white transition-colors cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>Kembali</span>
+        </button>
+
+        <!-- Fasilitas tidak ditemukan -->
+        <div *ngIf="!item && !loading" class="text-center py-20">
+          <h2 class="text-2xl md:text-3xl font-['Biryani'] font-bold text-[#051D47]">Fasilitas tidak ditemukan</h2>
+          <p class="text-gray-500 mt-2">Fasilitas yang kamu cari tidak ada atau sudah dipindahkan.</p>
+        </div>
+
+        <ng-container *ngIf="item && categoryMeta">
+          <!-- Galeri utama + info -->
+          <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-8 lg:gap-10">
+            <div>
+              <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-200 shadow-lg">
+                <img [src]="activeImage" [alt]="item.name" class="w-full h-full object-cover" />
+
+                <ng-container *ngIf="images.length > 1">
+                  <button
+                    type="button"
+                    (click)="prev()"
+                    aria-label="Foto sebelumnya"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-[#051D47] shadow flex items-center justify-center cursor-pointer hover:bg-white"
+                  >
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="next()"
+                    aria-label="Foto berikutnya"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-[#051D47] shadow flex items-center justify-center cursor-pointer hover:bg-white"
+                  >
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                  </button>
+                </ng-container>
+              </div>
+
+              <div *ngIf="images.length > 1" class="grid grid-cols-4 gap-3 mt-3">
+                <button
+                  type="button"
+                  *ngFor="let img of images; let i = index"
+                  (click)="selectImage(i)"
+                  [attr.aria-label]="'Lihat foto ' + (i + 1)"
+                  [ngClass]="i === activeIndex ? 'ring-2 ring-[#FF7F11]' : 'opacity-80 hover:opacity-100'"
+                  class="aspect-[16/10] rounded-lg overflow-hidden cursor-pointer transition"
+                >
+                  <img [src]="img" [alt]="item.name + ' ' + (i + 1)" class="w-full h-full object-cover" loading="lazy" />
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-5">
+              <div
+                class="inline-flex self-start items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#051D47] text-xs font-semibold"
+              >
+                <i [class]="categoryMeta.icon"></i>
+                <span>{{ categoryMeta.title }}</span>
+              </div>
+
+              <h2 class="text-3xl md:text-4xl font-['Biryani'] font-bold text-[#051D47]">{{ item.name }}</h2>
+              <p class="text-gray-600 leading-relaxed">{{ item.description }}</p>
+
+              <div *ngIf="item.lokasi || item.status" class="bg-blue-50/60 rounded-2xl p-5 space-y-4">
+                <div *ngIf="item.lokasi" class="flex items-start gap-3">
+                  <i class="fa-solid fa-location-dot text-[#051D47] text-lg mt-0.5"></i>
+                  <div>
+                    <p class="text-sm font-semibold text-[#051D47]">Lokasi</p>
+                    <p class="text-sm text-gray-600">{{ item.lokasi }}</p>
+                  </div>
+                </div>
+                <div *ngIf="item.status" class="flex items-start gap-3">
+                  <i
+                    class="fa-solid fa-circle-check text-lg mt-0.5"
+                    [ngClass]="item.status === 'Aktif' ? 'text-green-500' : 'text-gray-400'"
+                  ></i>
+                  <div>
+                    <p class="text-sm font-semibold text-[#051D47]">Status</p>
+                    <p class="text-sm text-gray-600">{{ item.status }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fasilitas yang tersedia -->
+          <div *ngIf="item.fasilitas?.length" class="mt-10 bg-blue-50/60 rounded-2xl border-l-4 border-[#FF7F11] p-6">
+            <h3 class="flex items-center gap-2 text-lg font-bold text-[#051D47] mb-4">
+              <i class="fa-solid fa-list-check text-[#FF7F11]"></i>
+              Fasilitas yang Tersedia
+            </h3>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2.5">
+              <li *ngFor="let f of item.fasilitas" class="flex items-center gap-2.5 text-sm text-gray-700">
+                <i class="fa-solid fa-circle-check text-green-500"></i>
+                <span>{{ f }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Galeri dokumentasi -->
+          <div *ngIf="images.length > 1" class="mt-10">
+            <h3 class="flex items-center gap-2 text-lg font-bold text-[#051D47] mb-4">
+              <i class="fa-regular fa-image text-[#051D47]"></i>
+              Galeri Dokumentasi
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <img
+                *ngFor="let img of images; let i = index"
+                [src]="img"
+                [alt]="'Dokumentasi ' + item.name + ' ' + (i + 1)"
+                class="aspect-[16/10] w-full object-cover rounded-xl shadow-sm"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+</div>

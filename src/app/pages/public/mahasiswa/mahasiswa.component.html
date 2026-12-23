@@ -1,0 +1,153 @@
+<div class="min-h-screen bg-gray-50 font-inter">
+  <app-hero-section bgText="MAHASISWA AKTIF">
+    <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a href="/" class="hover:text-white transition-colors">Beranda</a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-white">Kemahasiswaan</span>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <a href="/mahasiswa" class="text-[#FF7F11]">Mahasiswa Aktif</a>
+          </div>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 hero-title class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Inter tracking-tighter">
+      Kalender <span class="text-[#FF7F11]">Akademik</span>
+    </h1>
+
+    <p hero-description class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light">
+      Temukan Talenta Muda yang Siap Berkontribusi dalam Dunia Industri dan Teknologi
+    </p>
+  </app-hero-section>
+
+  <section class="relative z-20 -mt-12 px-4 md:px-8 mb-16">
+    <div class="container mx-auto max-w-6xl">
+      <div class="bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1 relative">
+            <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchTerm"
+              (input)="applyFilter()"
+              placeholder="Cari Nama Mahasiswa..."
+              class="w-full pl-11 pr-4 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#FF7F11]/50 focus:border-[#FF7F11] transition-all outline-none"
+            />
+          </div>
+
+          <div class="relative md:w-48">
+            <i class="fa-solid fa-calendar-days absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <select
+              [(ngModel)]="selectedAngkatan"
+              (change)="applyFilter()"
+              class="w-full pl-11 pr-8 py-3.5 border border-gray-200 rounded-xl bg-[#0F2C56] text-white focus:ring-2 focus:ring-[#FF7F11]/50 transition-all outline-none appearance-none cursor-pointer"
+            >
+              <option value="">Angkatan</option>
+              <option *ngFor="let year of angkatanOptions" [value]="year">{{ year }}</option>
+            </select>
+            <i
+              class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none text-xs"
+            ></i>
+          </div>
+
+          <div class="relative md:w-64">
+            <i class="fa-solid fa-graduation-cap absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <select
+              [(ngModel)]="selectedProdi"
+              (change)="applyFilter()"
+              class="w-full pl-11 pr-8 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#FF7F11]/50 focus:border-[#FF7F11] transition-all outline-none appearance-none cursor-pointer"
+            >
+              <option value="">Program Studi</option>
+              <option *ngFor="let prodi of prodiOptions" [value]="prodi">{{ prodi }}</option>
+            </select>
+            <i
+              class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-xs"
+            ></i>
+          </div>
+        </div>
+
+        <div class="mt-4 px-1">
+          <p class="text-sm text-gray-500 font-medium">
+            Menampilkan <span class="text-[#FF7F11]">{{ filteredList.length }}</span> Mahasiswa Aktif
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 pb-24">
+    <div *ngIf="filteredList.length > 0; else emptyState" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        *ngFor="let m of filteredList"
+        class="group relative flex bg-gradient-to-br from-[#0F2C56] via-[#12396e] to-[#051D47] rounded-2xl overflow-hidden shadow-xl border border-white/10 cursor-pointer hover:-translate-y-1 transition-all duration-500 h-40"
+      >
+        <div
+          class="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transition-all duration-1000 group-hover:left-[100%] pointer-events-none z-20"
+        ></div>
+
+        <div class="w-1/3 relative overflow-hidden bg-gray-800">
+          <img
+            [src]="getFotoUrl(m.foto)"
+            [alt]="m.nama"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent"></div>
+        </div>
+
+        <div class="w-2/3 p-4 flex flex-col justify-between relative z-10">
+          <div>
+            <div class="flex justify-between items-start mb-1">
+              <span class="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Student Card</span>
+              <img src="assets/logo.png" alt="Logo" class="h-4 opacity-50 grayscale brightness-200" />
+            </div>
+            <h3
+              class="font-bold text-white text-base leading-tight line-clamp-2 uppercase tracking-wide group-hover:text-[#FF7F11] transition-colors"
+            >
+              {{ m.nama }}
+            </h3>
+            <p class="text-[#FF7F11] text-[10px] font-black uppercase tracking-widest mt-1">
+              {{ m.prodi }}
+            </p>
+          </div>
+
+          <div class="flex justify-between items-end mt-auto pt-2 border-t border-white/5">
+            <div class="flex flex-col">
+              <span class="text-[8px] text-white/40 uppercase">Angkatan</span>
+              <span class="text-xs font-mono text-white/80">{{ m.angkatan }}</span>
+            </div>
+            <div class="h-6 w-8 bg-white/10 rounded-md flex items-center justify-center">
+              <i class="fa-solid fa-microchip text-white/20 text-xs"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="text-center py-24 bg-white rounded-3xl shadow-sm border border-dashed border-gray-200">
+        <div class="bg-gray-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-users-slash text-3xl text-gray-300"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800">Tidak ada data mahasiswa</h3>
+        <p class="text-gray-500 mt-2 max-w-md mx-auto">
+          Kami tidak dapat menemukan mahasiswa yang Anda cari. Silakan coba kata kunci atau filter yang berbeda.
+        </p>
+        <button
+          (click)="searchTerm = ''; selectedProdi = ''; selectedAngkatan = ''; applyFilter()"
+          class="mt-8 text-[#FF7F11] font-bold hover:underline flex items-center justify-center gap-2 mx-auto"
+        >
+          <i class="fa-solid fa-rotate-left text-sm"></i> Atur Ulang Semua Filter
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+/* Animation untuk Modal */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+/* Pattern Halus untuk Background Gambar Modal */
+.bg-pattern {
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Pastikan Font Biryani dan Inter sudah di load di index.html project Anda */
+/* Jika belum, tambahkan ini di style.css global atau index.html header:
+   @import url('https://fonts.googleapis.com/css2?family=Biryani:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+*/

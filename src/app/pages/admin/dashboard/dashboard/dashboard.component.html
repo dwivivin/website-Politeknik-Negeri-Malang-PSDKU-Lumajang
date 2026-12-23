@@ -1,0 +1,235 @@
+<app-dashboard-view *ngIf="role === 'super_admin'" [pendingTasks]="pendingApprovalCount"></app-dashboard-view>
+<section *ngIf="role === 'super_admin'" class="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+  @for (card of statCards; track $index) {
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm px-6 py-5 flex items-center justify-between">
+      <div>
+        <p class="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+          {{ card.title }}
+        </p>
+        <p class="text-2xl font-bold text-[#051D47] mt-2">
+          {{ card.value }}
+        </p>
+        <p class="text-xs text-slate-400 mt-2">{{ card.note }}</p>
+      </div>
+      <div class="w-12 h-12 rounded-2xl flex items-center justify-center" [ngClass]="card.iconBg">
+        <i class="{{ card.icon }} text-lg" [ngClass]="card.iconColor"></i>
+      </div>
+    </div>
+  }
+</section>
+
+<section *ngIf="role === 'super_admin'" class="mt-6 grid grid-cols-1 xl:grid-cols-2 gap-5">
+  <div class="bg-white rounded-2xl border border-slate-100 shadow-sm">
+    <div class="px-6 py-5 border-b border-slate-100">
+      <h3 class="text-lg font-bold text-[#051D47]">Ringkasan Approval</h3>
+      <p class="text-sm text-slate-400 mt-1">Status approval terkini.</p>
+    </div>
+    <div class="px-6 py-5 space-y-4">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-600">Berita menunggu</span>
+          <span class="font-semibold text-[#FF7F11]">{{ summary.berita.count }}</span>
+        </div>
+        <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+          <div class="h-full bg-orange-200 rounded-full" [style.width.%]="summary.berita.percent"></div>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-600">Pengumuman menunggu</span>
+          <span class="font-semibold text-[#FF7F11]">{{ summary.pengumuman.count }}</span>
+        </div>
+        <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+          <div class="h-full bg-orange-200 rounded-full" [style.width.%]="summary.pengumuman.percent"></div>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-600">Loker menunggu</span>
+          <span class="font-semibold text-[#FF7F11]">{{ summary.loker.count }}</span>
+        </div>
+        <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+          <div class="h-full bg-orange-200 rounded-full" [style.width.%]="summary.loker.percent"></div>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-600">Galeri menunggu</span>
+          <span class="font-semibold text-[#FF7F11]">{{ summary.galeri.count }}</span>
+        </div>
+        <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+          <div class="h-full bg-orange-200 rounded-full" [style.width.%]="summary.galeri.percent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-100 shadow-sm">
+    <div class="px-6 py-5 border-b border-slate-100">
+      <h3 class="text-lg font-bold text-[#051D47]">Approval Queue</h3>
+      <p class="text-sm text-slate-400 mt-1">Pengajuan terbaru menunggu review.</p>
+    </div>
+    <div class="divide-y divide-slate-100">
+      @for (item of approvalQueue; track item.id) {
+        <div class="px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold text-[#051D47]">
+              {{ item.feature }}
+            </p>
+            <p class="text-xs text-slate-400">{{ item.requester }} • {{ item.time }}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span
+              class="px-2.5 py-1 rounded-full text-[10px] font-semibold border border-amber-200 text-amber-600 bg-amber-50"
+            >
+              {{ item.status }}
+            </span>
+            <button
+              type="button"
+              class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+            >
+              Tinjau
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section *ngIf="role === 'super_admin'" class="mt-6 grid grid-cols-1 xl:grid-cols-2 gap-5">
+  <div class="bg-white rounded-2xl border border-slate-100 shadow-sm">
+    <div class="px-6 py-5 border-b border-slate-100">
+      <h3 class="text-lg font-bold text-[#051D47]">Aktivitas Terkini</h3>
+      <p class="text-sm text-slate-400 mt-1">Notifikasi terbaru dari semua admin.</p>
+    </div>
+
+    <div class="px-6 py-4 space-y-4">
+      @for (activity of activities; track activity.id) {
+        <div class="flex items-start gap-4">
+          <div class="pt-1">
+            <span
+              class="w-3 h-3 rounded-full inline-block"
+              [ngClass]="{
+                'bg-amber-500': activity.type === 'warning',
+                'bg-emerald-500': activity.type === 'success',
+                'bg-blue-500': activity.type === 'info',
+              }"
+            ></span>
+          </div>
+          <div class="flex-1">
+            <p class="text-xs text-slate-400">{{ activity.time }}</p>
+            <p class="text-sm font-semibold text-[#051D47]">
+              {{ activity.title }}
+            </p>
+            <p class="text-sm text-slate-500 mt-1">{{ activity.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="font-bold text-lg text-slate-800">Kalender</h3>
+      <div class="flex items-center gap-2">
+        <button
+          (click)="prevMonth()"
+          class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-500 transition-colors"
+        >
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <span class="text-xs font-bold text-[#FF7F11] bg-orange-50 px-2 py-1 rounded min-w-[100px] text-center">
+          {{ currentMonth }} {{ currentYear }}
+        </span>
+        <button
+          (click)="nextMonth()"
+          class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-500 transition-colors"
+        >
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-7 gap-1 text-center mb-2 justify-items-center">
+      <span class="text-[10px] font-bold text-slate-400">Su</span>
+      <span class="text-[10px] font-bold text-slate-400">Mo</span>
+      <span class="text-[10px] font-bold text-slate-400">Tu</span>
+      <span class="text-[10px] font-bold text-slate-400">We</span>
+      <span class="text-[10px] font-bold text-slate-400">Th</span>
+      <span class="text-[10px] font-bold text-slate-400">Fr</span>
+      <span class="text-[10px] font-bold text-slate-400">Sa</span>
+    </div>
+
+    <div class="grid grid-cols-7 gap-1 text-center justify-items-center">
+      @for (item of calendarDays; track item.dateString + '-' + item.hasEvent) {
+        <button
+          (click)="openEventsModal(item)"
+          class="h-8 w-8 flex items-center justify-center text-xs font-medium rounded-full transition-all relative group"
+          [ngClass]="{
+            'text-slate-300': !item.isCurrentMonth,
+            'text-slate-600 hover:bg-slate-100': item.isCurrentMonth && !item.isToday,
+            'bg-[#051D47] text-white': item.isToday,
+            'cursor-pointer': item.isCurrentMonth && item.events.length > 0,
+            'cursor-default': !item.isCurrentMonth || item.events.length === 0,
+          }"
+        >
+          {{ item.day }}
+
+          <span
+            *ngIf="item.hasEvent && item.isCurrentMonth"
+            class="absolute bottom-1 w-1 h-1 rounded-full bg-[#FF7F11]"
+          ></span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+<app-admin-prodi-dashboard *ngIf="role === 'admin_prodi'"></app-admin-prodi-dashboard>
+<app-admin-manajerial-dashboard *ngIf="role === 'admin_manajerial'"></app-admin-manajerial-dashboard>
+<app-admin-kemahasiswaan-dashboard *ngIf="role === 'admin_kemahasiswaan'"></app-admin-kemahasiswaan-dashboard>
+
+<!-- Modal Events -->
+<div
+  *ngIf="showEventModal"
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+>
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+      <div>
+        <h3 class="font-bold text-lg text-slate-800">Kegiatan / Pengajuan</h3>
+        <p class="text-xs text-slate-500">{{ selectedDateText }}</p>
+      </div>
+      <button
+        (click)="closeEventsModal()"
+        class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400 transition-colors"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+      <div *ngFor="let event of selectedDateEvents" class="p-4 rounded-xl border border-slate-100 bg-slate-50">
+        <div class="flex justify-between items-start gap-4">
+          <div class="flex-1">
+            <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded uppercase tracking-wide">{{
+              event.nama_tabel
+            }}</span>
+            <h4 class="font-semibold text-slate-800 mt-2">{{ event.payload?.judul || 'Permintaan Persetujuan' }}</h4>
+            <p class="text-xs text-slate-500 mt-1">Diajukan oleh: {{ event.user?.nama || 'Admin' }}</p>
+          </div>
+          <span
+            class="px-2 py-1 rounded text-[10px] font-bold whitespace-nowrap"
+            [ngClass]="{
+              'bg-amber-100 text-amber-700':
+                event.status === 'Pending' || event.status === 'Pending_Update' || event.status === 'Pending_Delete',
+              'bg-emerald-100 text-emerald-700': event.status === 'Approved',
+              'bg-rose-100 text-rose-700': event.status === 'Rejected',
+            }"
+          >
+            {{ event.status }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

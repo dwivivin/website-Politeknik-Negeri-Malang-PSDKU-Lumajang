@@ -1,0 +1,177 @@
+<div class="min-h-screen bg-white font-inter relative">
+  <app-hero-section bgText="TENTANG KAMI">
+    <nav hero-breadcrumb class="flex mb-4 md:mb-6 text-sm font-medium text-white/50" aria-label="Breadcrumb">
+      <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+          <a href="/" class="hover:text-white transition-colors">Beranda</a>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <span class="text-white">Profil Kampus</span>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center">
+            <i class="fa-solid fa-chevron-right text-[10px] md:text-xs mx-2"></i>
+            <a href="/tentang-kami" class="text-[#FF7F11]">Tentang Kami</a>
+          </div>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 hero-title class="text-[36px] sm:text-4xl md:text-7xl font-bold font-Inter tracking-tighter">
+      Tentang <span class="text-[#FF7F11]">Kami</span>
+    </h1>
+
+    <p hero-description class="text-white/60 max-w-[800px] text-[18px] md:text-xl leading-relaxed font-light">
+      Mengenal lebih dekat Politeknik Negeri Malang PSDKU Lumajang sebagai institusi pendidikan vokasi unggulan.
+    </p>
+  </app-hero-section>
+
+  <section class="relative z-20 -mt-20 pb-16 md:pb-24 px-4 md:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto bg-white rounded-[2rem] shadow-2xl p-8 md:p-12 lg:p-16 border border-gray-100">
+      <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
+        <div class="lg:w-1/2 order-2 lg:order-1">
+          <div #profilHeaderRef [@fadeSlideUp]="animState.profilHeader" class="text-center lg:text-left mb-12">
+            <span class="text-[#FF7F11] font-bold tracking-wider uppercase text-sm mb-2 block"> Sekilas Kampus </span>
+            <h2 class="text-3xl md:text-4xl font-['Inter'] font-bold text-[#051D47]">Profil Polinema</h2>
+            <div class="mt-4 mx-auto lg:mx-0 w-24 h-1.5 bg-[#FF7F11] rounded-full opacity-80"></div>
+          </div>
+
+          <div
+            #profilTextRef
+            [@fadeSlideUp]="animState.profilText"
+            class="space-y-6 text-slate-600 font-inter text-base md:text-lg leading-relaxed text-left"
+          >
+            <p>
+              Polinema adalah institusi pendidikan tinggi vokasi yang terletak di kota Malang, kota terbesar kedua di
+              Jawa Timur, Indonesia. Malang dikenal sebagai tempat yang nyaman untuk belajar karena udaranya yang sejuk
+              dan populasi yang tidak terlalu padat.
+            </p>
+            <p>
+              Aksesibilitas kota ini sangat memadai, dapat ditempuh dalam waktu 1 jam dari Bandara Internasional Juanda,
+              Surabaya. Fasilitas transportasi umum menuju Polinema pun sangat mendukung mobilitas mahasiswa.
+            </p>
+            <p>
+              Kami berkomitmen mendukung penelitian terapan dan pengabdian masyarakat dalam pengembangan teknologi serta
+              kesejahteraan sosial melalui prinsip tata kelola yang baik (Good Governance).
+            </p>
+          </div>
+
+          <div
+            #profilStatsRef
+            [@staggerContainer]="animState.profilStats"
+            class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-gray-100"
+          >
+            <div class="text-center lg:text-left">
+              <h4 class="text-3xl font-bold text-[#051D47]">#1</h4>
+              <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-wide font-bold">Vokasi Terbaik</p>
+            </div>
+            <div class="text-center lg:text-left">
+              <h4 class="text-3xl font-bold text-[#051D47]">A</h4>
+              <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-wide font-bold">Akreditasi</p>
+            </div>
+            <div class="text-center lg:text-left">
+              <h4 class="text-3xl font-bold text-[#051D47]">3</h4>
+              <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-wide font-bold">Kampus PSDKU</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:w-1/2 order-1 lg:order-2 w-full lg:sticky lg:top-24">
+          <div
+            #profilImageRef
+            [@fadeSlideLeft]="animState.profilImage"
+            class="relative rounded-3xl overflow-hidden shadow-2xl group"
+          >
+            <img
+              src="assets/hero-bg.png"
+              alt="Profil Polinema"
+              class="w-full aspect-[4/3] object-cover transform transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#051D47]/60 to-transparent opacity-80"></div>
+            <div
+              class="absolute bottom-6 left-6 right-6 p-5 bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg border-l-4 border-[#FF7F11]"
+            >
+              <p class="text-[#051D47] font-semibold text-sm">
+                Membangun masa depan melalui pendidikan vokasi berkualitas global.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 py-20 md:py-28 px-4 md:px-8 lg:px-16 border-t border-gray-100">
+    <div class="max-w-7xl mx-auto">
+      <div #sambutanHeaderRef [@fadeSlideUp]="animState.sambutanHeader" class="text-center mb-16">
+        <span class="text-[#FF7F11] font-bold tracking-wider uppercase text-sm mb-2 block">Sambutan</span>
+        <h2 class="text-3xl md:text-4xl font-['inter'] font-bold text-[#051D47]">Pengelola PSDKU</h2>
+        <div class="mt-4 mx-auto w-24 h-1.5 bg-[#FF7F11] rounded-full opacity-80"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div
+          #sambutanFotoRef
+          [@fadeSlideRight]="animState.sambutanFoto"
+          class="lg:col-span-4 flex flex-col items-center lg:items-center"
+        >
+          <div class="relative group">
+            <div
+              class="absolute inset-0 bg-[#FF7F11] rounded-2xl rotate-3 transition-transform group-hover:rotate-6"
+            ></div>
+            <div
+              class="absolute inset-0 bg-[#051D47] rounded-2xl -rotate-3 transition-transform group-hover:-rotate-6 opacity-20"
+            ></div>
+            <div class="relative w-64 h-80 md:w-72 md:h-96 rounded-2xl overflow-hidden shadow-2xl bg-white">
+              <img [src]="direktur.foto" [alt]="direktur.nama" class="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+
+          <div class="mt-8 text-center">
+            <h3 class="font-['Biryani'] font-bold text-[#051D47] text-xl leading-snug">
+              {{ direktur.nama }}
+            </h3>
+            <p class="text-[#FF7F11] font-medium text-sm mt-2 uppercase tracking-wide">Pengelola PSDKU Lumajang</p>
+            <p class="text-slate-400 text-xs mt-1">{{ direktur.nip }}</p>
+          </div>
+        </div>
+
+        <div
+          #sambutanTextRef
+          [@fadeSlideLeft]="animState.sambutanText"
+          class="lg:col-span-8 bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-100"
+        >
+          <div class="space-y-5 text-slate-600 font-inter text-base leading-relaxed">
+            <h4 class="font-['Biryani'] font-bold text-[#051D47] text-xl mb-4 flex items-center gap-3">
+              <span class="text-3xl text-[#FF7F11]">❝</span>
+              Assalamualaikum Wr.Wb.
+            </h4>
+
+            <p>
+              Selamat datang di Politeknik Negeri Malang, kampus yang mencetak calon tenaga kerja yang profesional dan
+              berdaya saing global. Sebagai salah satu perguruan tinggi vokasi terbaik di Indonesia, POLINEMA berupaya
+              untuk menghadirkan pendidikan yang berkualitas.
+            </p>
+            <p>
+              Dengan pendidikan <b>hard skill</b> dan <b>soft skill</b>, pendekatan <i>link and match</i> serta sistem
+              pendidikan <i>project-based learning</i>, POLINEMA menghasilkan lulusan dengan sikap yang sesuai kebutuhan
+              industri. Kami memiliki jaringan kerja sama luas dengan institusi dalam dan luar negeri.
+            </p>
+            <p>
+              POLINEMA mengundang Anda untuk merasakan pengalaman akademis di salah satu kampus hijau dengan lingkungan
+              yang dinamis dan ramah. Mari bergabung bersama kami untuk masa depan yang lebih cerah.
+            </p>
+
+            <h4 class="font-['Biryani'] font-bold text-[#051D47] text-lg mt-8 text-right">
+              Wassalamualaikum Warahmatulahi Wabarakatuh
+              <span class="text-3xl text-[#FF7F11] ml-2">❞</span>
+            </h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

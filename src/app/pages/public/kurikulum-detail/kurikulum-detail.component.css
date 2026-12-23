@@ -1,0 +1,285 @@
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.curriculum-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.08),
+    0 4px 10px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.curriculum-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 127, 17, 0.9);
+  border-width: 2px;
+  box-shadow:
+    0 24px 48px rgba(15, 23, 42, 0.14),
+    0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.card-media {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+
+.curriculum-card:hover .card-media img {
+  transform: scale(1.04);
+}
+
+.card-media__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 29, 71, 0.15) 0%, rgba(5, 29, 71, 0.55) 100%);
+}
+
+.card-body {
+  padding: 18px 20px 20px;
+  background: #fff;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #051d47;
+  transition: color 0.2s ease;
+}
+
+.card-divider {
+  height: 1px;
+  background: rgba(15, 23, 42, 0.1);
+  margin: 12px 0 14px;
+}
+
+.card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: #051d47;
+}
+
+.card-action__text {
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.card-action__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.35);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.curriculum-card:hover .card-title {
+  color: #ff7f11;
+}
+
+.curriculum-card:hover .card-action__icon {
+  background: #ff7f11;
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(255, 127, 17, 0.25);
+}
+
+.dl-btn {
+  background-color: transparent;
+  border: 2px solid #ff7f11;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 50px;
+  width: 200px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  padding: 5px;
+  position: relative;
+  outline: none;
+}
+
+.dl-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ff7f11;
+  width: 8px;
+  height: 8px;
+  transition: all 0.4s ease;
+  border-radius: 100%;
+  margin: auto;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dl-btn .title {
+  font-size: 18px;
+  color: #ff7f11;
+  transition: all 0.4s ease;
+  position: absolute;
+  right: 25px;
+  bottom: 12px;
+  text-align: center;
+  margin: 0;
+}
+
+.dl-btn .circle {
+  height: 45px;
+  width: 45px;
+  border-radius: 50%;
+  background-color: #ff7f11;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.4s ease;
+  position: relative;
+  box-shadow: 0 0 0 0 rgba(255, 127, 17, 0.5);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dl-btn .circle .icon {
+  color: #fff;
+  width: 24px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.4s ease;
+}
+
+.dl-btn .circle .square {
+  aspect-ratio: 1;
+  width: 15px;
+  border-radius: 2px;
+  background-color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.4s ease;
+}
+
+.dl-btn .circle::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-color: #cc6600;
+  width: 100%;
+  height: 0;
+  transition: all 0.4s ease;
+}
+
+.dl-btn.active {
+  width: 57px;
+}
+
+.dl-btn.active::before {
+  animation: rotate 3s ease-in-out 0.4s forwards;
+}
+
+.dl-btn.active .circle {
+  animation: pulse 1s forwards;
+  rotate: 180deg;
+}
+
+.dl-btn.active .circle::before {
+  animation: installing 3s ease-in-out forwards;
+}
+
+.dl-btn.active .circle .icon {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dl-btn.active .circle .square {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dl-btn.active .title {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes pulse {
+  0% {
+    scale: 0.95;
+    box-shadow: 0 0 0 0 rgba(255, 127, 17, 0.7);
+  }
+  70% {
+    scale: 1;
+    box-shadow: 0 0 0 16px rgba(255, 127, 17, 0);
+  }
+  100% {
+    scale: 0.95;
+    box-shadow: 0 0 0 0 rgba(255, 127, 17, 0);
+  }
+}
+
+@keyframes installing {
+  from {
+    height: 0;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(-90deg) translate(27px) rotate(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  99% {
+    transform: rotate(270deg) translate(27px) rotate(270deg);
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
